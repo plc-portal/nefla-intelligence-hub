@@ -204,6 +204,7 @@ const E=[
 {n:'Kumari, Alka',r:'Senior Analyst',d:'Product Lifecycle',e:'🦫',b:[12,18],y:2020,p:0,s:['Patience','Empathy','Speed'],q:'Customers ask for him by name.'},
 {n:'Shenchetty, Esha',r:'Senior Analyst',d:'Product Lifecycle',e:'🐦‍🔥',b:[5,8],y:2000,p:0,s:['Patience','Empathy','Speed'],q:'Curious Mind, Creative Builder'},
 {n:'Khairi Nizar',r:'Analyst',d:'Product Lifecycle',e:'🦋',b:[12,20],y:2019,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
+{n:'Laura Manoreze',r:'Advisor',d:'Product Lifecycle',e:'🦋',b:[12,20],y:2019,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
 {n:'Da Silva, Roberta',r:'Senior Analyst',d:'Product Lifecycle',e:'🐦',b:[12,20],y:T.getFullYear()-5,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
 {n:'Kotapati, Sunil',r:'Analyst',d:'Product Lifecycle',e:'🐸',b:[9,22],y:T.getFullYear()-5,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
 {n:'Raghu, Arun',r:'Senior Analyst',d:'Video',e:'🐻‍❄️',b:[12,20],y:2021,p:0,s:['Sport','Hiking','Vision'],q:'Launched a campaign that went viral.'},
@@ -404,7 +405,6 @@ function updateRockstar(){
 // Nefla AI (on-page natural language search)
 const SG=[
 "Who hasn't received recognition recently?",
-"Who is reaching a major milestone this year?",
 "Suggest people to appreciate",
 "Who may be overlooked?",
 "Recognition trends this month",
@@ -894,6 +894,7 @@ $('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).
     { name: "Fauzan Fadzil",   email: "fauzan.fadzil@dell.com",   aliases: ["Fadzil, Fauzan"] },
     { name: "Farhan Ahmed",    email: "farhan.ahmed3@dell.com",   aliases: ["Ahmed3, Farhan"] },
     { name: "Esha Shenchetty", email: "esha.shenchetty@dell.com", aliases: ["Shenchetty, Esha"] },
+     { name: "Ajay Yennam", email: "ajay.yennam@dell.com", aliases: ["Yennam, Ajay"] },
     { name: "Norawatif Md Aizar", email: "norawatif.mdaizar@dell.com", aliases: ["Md Aizar, Norawatif"] },
 
     { name: "Laura Maroneze",  email: "laura.maroneze1@dell.com", aliases: ["Maroneze, Laura"] },
@@ -1581,7 +1582,7 @@ if (!ranked.length) {
   const FOLLOW = {
     recog:  ["Recognition trends?", "Suggest people to appreciate", "Who may be overlooked?", "Who hasn't received recognition recently?"],
     bday:   ["Upcoming birthday", "Who has a birthday in December?", "Who joined this year?"],
-    tenure: ["Who has the most years here?", "Who is reaching a major milestone this year?", "Who joined this year?"],
+    tenure: ["Who has the most years here?", "Who joined this year?"],
     def:    ["Suggest people to appreciate", "Who hasn't received recognition recently?", "Recognition trends?"]
   };
   let busy = false;
