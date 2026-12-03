@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DCM Recognition Hub – Sign in</title>
+  <style>
+    body { margin:0; min-height:100vh; display:grid; place-items:center;
+           font-family:"Segoe UI", Arial, sans-serif;
+           background:linear-gradient(135deg,#0b3d91,#4f46e5); }
+    .card { background:#fff; width:min(420px,92vw); padding:32px; border-radius:16px;
+            box-shadow:0 20px 50px rgba(0,0,0,.25); }
+    h1 { margin:0 0 6px; font-size:1.5rem; }
+    p  { color:#555; margin:0 0 20px; }
+    label { font-weight:600; font-size:.9rem; }
+    input { width:100%; box-sizing:border-box; padding:12px; margin:6px 0 8px;
+            border:1px solid #ccc; border-radius:10px; font-size:1rem; }
+    .btn { width:100%; padding:12px; border:0; border-radius:10px; background:#0b3d91;
+           color:#fff; font-size:1rem; cursor:pointer; }
+    .btn:hover { background:#082c6b; }
+    .err { color:#c00; min-height:1.3em; font-size:.9rem; margin-bottom:8px; }
+    .demo { margin-top:22px; border-top:1px solid #eee; padding-top:14px; }
+    .demo small { color:#777; }
+    .chip { display:block; width:100%; text-align:left; background:#f3f4f6; border:0;
+            border-radius:8px; margin-top:6px; padding:8px 12px; font-size:.85rem; cursor:pointer; }
+    .chip:hover { background:#e5e7eb; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎉 DCM Recognition Hub</h1>
+    <p>Sign in with your Dell email to continue.</p>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="firstname.lastname@dell.com" autocomplete="email" required />
+      <div class="err" id="err"></div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+
+    <div class="demo">
+      <small>Demo accounts (click to fill):</small>
+      <div id="demoList"></div>
+    </div>
+  </div>
+
+  <script src="team.js"></script>
+  <script>
+    // Already signed in? Go straight to the dashboard
+    if (rhGetUser()) location.replace("index.html");
+
+    const emailInput = document.getElementById("email");
+    const err = document.getElementById("err");
+
+    RH_TEAM.forEach((m) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = `${m.name}  —  ${m.email}`;
+      b.onclick = () => { emailInput.value = m.email; err.textContent = ""; };
+      document.getElementById("demoList").appendChild(b);
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const member = rhFindMember(emailInput.value);
+      if (!member) {
+        err.textContent = "This email is not in the team list.";
+        return;
+      }
+      rhSetUser(member);
+      location.replace("index.html");
+    });
+  </script>
+</body>
+</html>

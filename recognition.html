@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nefla Recognition Intelligence Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8FF;--ink:#1B1740;--mut:#6B6791;--card:#fff;--line:#E6E0FA;--pur:#7C5CFF;--pink:#FF6FB1;--sun:#FFD23F;--mint:#2EE6A6;--sky:#5CC8FF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#130F2E;--ink:#F3F0FF;--mut:#A8A2D6;--card:#1E1948;--line:#332D6B}}
+:root[data-theme="dark"]{--bg:#130F2E;--ink:#F3F0FF;--mut:#A8A2D6;--card:#1E1948;--line:#332D6B}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:700 24px Fredoka;display:flex;align-items:center;gap:8px}.logo i{font-style:normal;background:var(--sun);border-radius:12px;padding:2px 8px;transform:rotate(-6deg)}
+.btn{border:0;background:var(--pur);color:#fff;font:700 15px Nunito;padding:10px 18px;border-radius:99px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{margin:22px 0;background:linear-gradient(120deg,var(--pur),var(--pink));color:#fff;border-radius:32px;padding:30px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,5vw,52px);max-width:640px}
+.hero p{max-width:520px;margin:10px 0 18px;opacity:.95}
+.hero .pop{position:absolute;right:20px;top:10px;font-size:90px;opacity:.9;transform:rotate(12deg)}
+.ai{display:flex;gap:8px;background:var(--card);border-radius:99px;padding:6px;max-width:680px;box-shadow:0 8px 24px #1b174033}
+.ai input{flex:1;border:0;background:transparent;color:var(--ink);font:600 16px Nunito;padding:0 16px;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:#ffffff2e;color:#fff;border:1.5px solid #ffffff66;border-radius:99px;padding:5px 12px;font:600 13px Nunito;cursor:pointer}
+#ans{display:none;margin:-6px 0 22px;background:var(--card);border:2px dashed var(--pur);border-radius:24px;padding:18px}
+#ans .sum{font-weight:800;margin-bottom:10px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mini{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:18px;padding:10px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;flex:none}
+.mini b{display:block;line-height:1.2}.mini small{color:var(--mut)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(12,1fr);align-items:start;}
+.sec{background:var(--card);border-radius:28px;padding:22px;border:2px solid var(--line);min-width:0}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:900px){.grid>*{grid-column:span 12!important}}
+.sec h2{font-size:24px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tabs{display:flex;gap:6px}.tabs button{border:2px solid var(--line);background:none;color:var(--ink);font:700 13px Nunito;padding:4px 12px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.row:last-child{border:0}
+.row .grow{flex:1;min-width:0}.row small{color:var(--mut)}
+.tag{font:700 12px Nunito;padding:3px 10px;border-radius:99px;background:var(--sun);color:#1B1740;white-space:nowrap}
+.spot{background:linear-gradient(160deg,var(--sun),#FFB8D9);color:#1B1740;border:0;text-align:center}
+.spot .big{width:110px;height:110px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:62px;background:#fff;border:5px solid #1B1740;animation:wob 3s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-6deg) scale(1.05)}}
+.spot p{margin:8px 0}.skills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.skills span{background:#fff;border-radius:99px;padding:2px 10px;font:700 12px Nunito}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-bottom:14px}
+.pod div{flex:1;max-width:120px;text-align:center}
+.pod .bar{border-radius:16px 16px 0 0;padding:8px 4px;color:#1B1740;font:700 18px Fredoka}
+.pod .av{margin:0 auto 4px;width:52px;height:52px}
+.kudos{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:12px;margin-top:14px;padding-right:4px}
+.k{border-radius:20px;padding:14px;background:var(--bg)}.k .m{margin:6px 0}
+.k button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:2px 10px;font:700 13px Nunito;cursor:pointer}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+form.f>*{min-width:0}.f textarea,.f select,.f input,.chatin input,.chatin select{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:9px 12px;font:600 15px Nunito;width:100%}
+.f textarea{grid-column:1/-1;resize:vertical;min-height:60px}.f .btn{grid-column:1/-1}
+.quote{font:600 clamp(20px,2.4vw,28px)/1.25 Fredoka;margin:8px 0 14px}
+.quote+div{color:var(--mut);margin-bottom:14px;font-weight:700}
+.chat{height:300px;overflow:auto;background:var(--bg);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:80%;padding:8px 13px;border-radius:18px;font-weight:600}
+.me{align-self:flex-end;background:var(--pur);color:#fff;border-bottom-right-radius:4px}
+.them{align-self:flex-start;background:var(--card);border:2px solid var(--line);border-bottom-left-radius:4px}
+.chatin{display:flex;gap:8px;margin-top:10px}.chatin select{width:auto;flex:none;max-width:42%}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.quick .chip{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.b .who{display:block;font-size:11px;opacity:.75;font-weight:700}.b .t{white-space:pre-wrap;word-break:break-word}
+.tome{box-shadow:0 0 0 3px var(--pink)}.rp{border:0;background:none;color:var(--pur);font:700 12px Nunito;cursor:pointer;padding:2px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:800;transition:.3s;z-index:9}
+#toast.s{transform:translate(-50%,0)}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:8;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.spot .big{animation:none}.cf{display:none}}
+
+/* Employee Spotlight Animation */
+#spot{
+   transition:all .6s ease;
+}
+
+#spot.fade{
+   opacity:0;
+   transform:translateX(30px);
+}
+
+#kfeed{
+   display:flex;
+   overflow-x:auto;
+   gap:16px;
+   scroll-snap-type:x mandatory;
+}
+
+.k{
+   min-width:320px;
+   scroll-snap-align:start;
+}
+
+.rh-pod { display:flex; align-items:flex-end; justify-content:center; gap:10px; margin:10px 0 14px; }
+.rh-pod-col { flex:1; max-width:120px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.rh-pod-name { font-weight:700; }
+.rh-pod-bar { width:100%; border-radius:14px 14px 0 0; padding:8px 4px; text-align:center;
+              color:#1B1740; font:700 18px Fredoka, sans-serif; }
+
+.rh-mypts { background:#FFD23F; color:#1B1740; font-weight:800; padding:6px 14px;
+            border-radius:999px; white-space:nowrap; cursor:default; }
+
+/* RockStar of the Month: yellow card */
+.rh-card.rh-rockstar {
+ 	
+background: linear-gradient(135deg, #FFD700, #FF6FB1);
+  color: #1B1740;
+}
+.rh-rockstar h2,
+.rh-rockstar h3,
+.rh-rockstar .rh-muted { color: #1B1740; }
+.rh-rockstar .rh-muted { opacity: .75; }
+.rh-rockstar .rh-spot .rh-av { border: 4px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo"><i>🎉</i> Nefla Recognition Intelligence Hub</div><button class="btn ghost" id="theme">Toggle theme</button></div>
+
+<section class="hero">
+<div class="pop" aria-hidden="true">🏆</div>
+<h1 id="hi">Hey team, let’s celebrate!</h1>
+<p>Birthdays, milestones and big wins in one place. Ask Nefla AI to find anyone or anything.</p>
+<form class="ai" id="aiForm"><input id="q" placeholder="Try: who has a birthday in December?" aria-label="Ask Nefla AI"><button class="btn" style="background:var(--sun);color:#1B1740">Ask Nefla AI ✨</button></form>
+<div class="chips" id="chips"></div>
+</section>
+<section id="ans" aria-live="polite"></section>
+
+<div class="grid">
+<section class="sec c7"><h2>Celebrations <span class="tabs" id="tabs"><button class="on" data-t="b">🎂 Birthdays</button><button data-t="a">🥳 Anniversaries</button></span></h2><div id="cel"></div></section>
+<section class="sec spot c5" id="spot"></section>
+
+<section class="sec c5"><h2>Top contributors 🔥</h2><p style="margin:-8px 0 14px;color:var(--mut);font-weight:600;font-size:14px">Everyone earns 25 points for each kudos they receive.</p><div class="pod" id="pod"></div><div id="board"></div></section>
+<section class="sec c7" id="rockstar" style="align-self:start">
+  <h2>
+    🌟 RockStar of the Month
+  </h2>
+
+  <div class="spot" style="padding:25px;background:linear-gradient(135deg,#FFD700,#FF6FB1)">
+    <div class="big" id="rockstarAvatar">🏆</div>
+
+    <h3 id="rockstarName">No Winner Yet</h3>
+
+    <p id="rockstarTitle">
+      Team member with highest recognition points
+    </p>
+
+    <div class="skills">
+      <span id="rockstarPoints">0 Points</span>
+      <span id="rockstarPeriod">Current Month</span>
+    </div>
+  </div>
+</section>
+<section class="sec c7"><h2>Kudos wall 💌 <small id="sync" style="font:700 12px Nunito;color:var(--mut)"></small></h2>
+<div class="quick" id="fbar" style="display:flex">
+    <button class="chip" id="fopen" type="button">📂 Open shared data file</button>
+    <button class="chip" id="fnew" type="button">➕ Create data file</button>
+    <button class="chip" id="frec" type="button">🔒 Reconnect file</button>
+    <button class="chip" id="fex" type="button">⬇️ Export</button>
+    <button class="chip" id="fim" type="button">⬆️ Import</button>
+    <input type="file" id="fimp" accept=".json" hidden>
+</div>
+<form class="f" id="kf"><select id="kto" required aria-label="Send kudos to"></select><select id="kb" aria-label="Badge"><option>🚀 Rocket Launcher</option><option>🤝 Team Glue</option><option>💡 Idea Machine</option><option>🛟 Lifesaver</option><option>🌈 Good Vibes</option></select><textarea id="km" placeholder="Say something nice…" required></textarea><button class="btn">Send kudos</button></form>
+<div class="kudos" id="kfeed"></div></section>
+
+<section class="sec c12" id="fb" style="background:linear-gradient(150deg,#5CC8FF55,#2EE6A655)">
+  <h2>Feedback &amp; suggestions 💡</h2>
+  <p style="margin:-6px 0 12px;color:var(--mut);font-weight:600;font-size:14px">Ideas to improve the team or this hub? Draft it here and it goes straight to the Nefla inbox.</p>
+  <form class="f" id="fbForm">
+    <select id="fbType" aria-label="Type">
+      <option>💡 Suggestion</option>
+      <option>💬 Feedback</option>
+      <option>🚀 New idea</option>
+      <option>🐞 Report an issue</option>
+    </select>
+    <input id="fbSubj" placeholder="Subject" maxlength="100" required aria-label="Subject">
+    <textarea id="fbMsg" placeholder="Share your thoughts…" maxlength="1500" required></textarea>
+    <button class="btn">Send to Nefla 📧</button>
+  </form>
+</section><section class="sec c7"><h2>Greet chat 💬 <span class="tag" id="ub" style="display:none;background:var(--pink);color:#fff"></span></h2>
+<div class="quick" style="margin:-6px 0 12px"><button class="chip" id="whoami" type="button"></button><span style="color:var(--mut);font-size:14px;font-weight:600">Real messages from your team. Choose who it’s for, or send to Everyone.</span></div><div class="chat" id="chat" aria-live="polite"></div>
+<div class="quick" id="quick"></div>
+<form class="chatin" id="cf"><input id="cto" list="names" value="Everyone" placeholder="To" aria-label="Send to" style="width:36%;flex:none"><datalist id="names"></datalist><input id="cm" placeholder="Write a greeting…" aria-label="Message"><button class="btn">Send</button></form></section>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const T=new Date(),MN=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const cols=['#FFD23F','#FF6FB1','#2EE6A6','#5CC8FF','#B9A6FF','#FFA94D'];
+const E=[
+{n:'Norsyahirah Abdul Kahar',r:'Senior Analyst',d:'Product Lifecycle',e:'🦊',b:[10,17],y:2016,p:0,s:['Figma','Empathy','Storytelling'],q:'Turns messy ideas into delightful screens.'},
+{n:'Nurain Farahien',r:'Senior Analyst',d:'Product Lifecycle',e:'🐼',b:[12,3],y:2016,p:0,s:['Go','Mentoring','Calm under fire'],q:'Fixed prod at 2am and still brought donuts.'},
+{n:'Norawatif Aizar Md',r:'Analyst',d:'Product Lifecycle',e:'🦄',b:[12,3],y:T.getFullYear()-3,p:0,s:['Listening','Events','Culture'],q:'Makes every new hire feel at home.'},
+{n:'Nicole Khoo',r:'Analyst',d:'Product Lifecycle',e:'🦁',b:[12,14],y:2018,p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
+{n:'J,Supriya',r:'Analyst',d:'Product Lifecycle',e:'🐔',b:[3,14],y:2018,p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
+{n:'Kolachana, Sireesha',r:'Advisor',d:'Product Lifecycle',e:'🦉',b:[8,8],y:2018,p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
+{n:'Ooi, Saykwan',r:'Advisor',d:'Product Lifecycle',e:'🐋',b:[3,14],y:2016,p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
+{n:'Fauzan Fadzil',r:'Senior Analyst',d:'Product Lifecycle',e:'🐙',b:[T.getMonth()+1,25],y:2017,p:0,s:['SQL','Dashboards','Curiosity'],q:'Finds the story hiding in the numbers.'},
+{n:'Zul Aiman Najib',r:'Senior Analyst',d:'Product Lifecycle',e:'🐶',b:[7,9],y:2017,p:0,s:['Patience','Empathy','Speed'],q:'Customers ask for him by name.'},
+{n:'Kumari, Alka',r:'Senior Analyst',d:'Product Lifecycle',e:'🦫',b:[12,18],y:2020,p:0,s:['Patience','Empathy','Speed'],q:'Customers ask for him by name.'},
+{n:'Shenchetty, Esha',r:'Senior Analyst',d:'Product Lifecycle',e:'🐦‍🔥',b:[5,8],y:2000,p:0,s:['Patience','Empathy','Speed'],q:'Curious Mind, Creative Builder'},
+{n:'Khairi Nizar',r:'Analyst',d:'Product Lifecycle',e:'🦋',b:[12,20],y:2019,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
+{n:'Da Silva, Roberta',r:'Senior Analyst',d:'Product Lifecycle',e:'🐦',b:[12,20],y:T.getFullYear()-5,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
+{n:'Kotapati, Sunil',r:'Analyst',d:'Product Lifecycle',e:'🐸',b:[9,22],y:T.getFullYear()-5,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
+{n:'Raghu, Arun',r:'Senior Analyst',d:'Video',e:'🐻‍❄️',b:[12,20],y:2021,p:0,s:['Sport','Hiking','Vision'],q:'Launched a campaign that went viral.'},
+{n:'Sarapu, Venkatesh',r:'Senior Analyst',d:'Product Lifecycle',e:'🐧',b:[5,10],y:T.getFullYear()-5,p:0,s:['Sport','Hiking','Vision'],q:'Launched a campaign that went viral.'},
+{n:'Ahmed Farhan',r:'Analyst',d:'Product Lifecycle',e:'🐢',b:[9,30],y:2011,p:0,s:['Testing','Detail','Kindness'],q:'Squashes bugs before anyone sees them.'},
+{n:'Basavaraju, Pavani',r:'Senior Analyst',d:'Product Lifecycle',e:'🐑',b:[4,8],y:T.getFullYear()-1,p:0,s:['Testing','Detail','Kindness'],q:'Squashes bugs before anyone sees them.'},
+{n:'Ajay Yennam',r:'Senior Analyst',d:'Product Lifecycle',e:'🐝',b:[8,22],y:2017,p:0,s:['Excel','Accuracy','Teaching'],q:'Makes budgets feel friendly.'},
+{n:'Allam, Sai Kumar',r:'Senior Analyst',d:'Product Lifecycle',e:'🐨',b:[5,5],y:T.getFullYear(),p:0,s:['Motion','Brand','Fresh eyes'],q:'Joined this year and already shipped three wins.'}];
+
+
+E.forEach((x,i)=>{x.c=cols[i%6];x.p0=x.p});
+let K=[];
+const Q=[['The best way to predict the future is to build it together.','Team motto'],['Small wins every day add up to big celebrations.','Team motto'],['Great teams don’t have no conflict. They have care.','Culture note'],['Say thank you out loud. It costs nothing and means everything.','Reminder'],['Progress, not perfection. Ship it and cheer for it.','Reminder']];
+// Initials: "Nicole Khoo" → NK, "Kolachana, Sireesha" → SK
+const ini=n=>{n=String(n||'').trim();if(n.includes(',')){const[l,f]=n.split(',');n=(f||'').trim()+' '+l.trim()}const t=n.replace(/\d+/g,'').split(/\s+/).filter(Boolean);return((t[0]||'?')[0]+(t.length>1?t[t.length-1][0]:'')).toUpperCase()};
+const $=s=>document.querySelector(s),av=x=>`<div class="av" style="background:${x.c};color:#1B1740;font:700 16px Fredoka,sans-serif">${ini(x.n)}</div>`,F=n=>E.find(x=>x.n===n);const first=n=>n.split(' ')[0],yrs=x=>T.getFullYear()-x.y;
+const bd=x=>`${MN[x.b[0]-1][0].toUpperCase()+MN[x.b[0]-1].slice(1,3)} ${x.b[1]}`;
+const dd=x=>{let d=new Date(T.getFullYear(),x.b[0]-1,x.b[1]);if(d<new Date(T.getFullYear(),T.getMonth(),T.getDate()))d.setFullYear(d.getFullYear()+1);return Math.round((d-new Date(T.getFullYear(),T.getMonth(),T.getDate()))/864e5)};
+const when=n=>n==0?'Today! 🎈':n==1?'Tomorrow':`In ${n} days`;
+function toast(t){const o=$('#toast');o.textContent=t;o.classList.add('s');setTimeout(()=>o.classList.remove('s'),2200)}
+function confetti(){for(let i=0;i<40;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%6];c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2500)}}
+const h=T.getHours();$('#hi').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', team! Let’s celebrate 🎊';
+
+// celebrations
+let tab='b';
+function cel(){const L=tab=='b'?[...E].sort((a,b)=>dd(a)-dd(b)).slice(0,5):[...E].sort((a,b)=>yrs(b)-yrs(a)).slice(0,5);
+$('#cel').innerHTML=L.map(x=>`<div class="row">${av(x)}<div class="grow"><b>${x.n}</b><br><small>${x.r} · ${x.d}</small></div>${tab=='b'?`<span class="tag">${bd(x)} · ${when(dd(x))}</span>`:`<span class="tag">${yrs(x)||'<1'} yr${yrs(x)==1?'':'s'} 🎖️</span>`}<button class="btn ghost" style="padding:4px 12px" data-g="${x.n}">Wish</button></div>`).join('')}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x==b));cel()};
+$('#cel').onclick=e=>{const g=e.target.dataset.g;if(g){$('#cto').value=g;$('#cm').value=tab=='b'?`Happy birthday ${first(g)}! 🎂`:`Congrats on your work anniversary, ${first(g)}! 🎉`;$('#cm').focus();$('#chat').scrollIntoView({behavior:'smooth',block:'center'})}};
+
+// Spotlight
+let si = 0;
+let spotTimer;
+
+function spot() {
+
+    const x = E[si];
+
+    $('#spot').classList.add('fade');
+
+    setTimeout(() => {
+
+        $('#spot').innerHTML = `
+        <h2 style="justify-content:center">⭐ Employee Spotlight</h2>
+
+        <div class="big"></div>
+
+        <h3 style="font-size:28px">${x.n}</h3>
+
+        <div style="font-weight:700">
+            ${x.r} · ${x.d}
+        </div>
+
+        <p>“${x.q}”</p>
+
+        <div class="skills">
+            ${x.s.map(s => `<span>${s}</span>`).join('')}
+        </div>
+
+              `;
+
+        $('#spot').classList.remove('fade');
+
+        
+    },300);
+}
+
+function nextSpot(){
+    si = (si + 1) % E.length;
+    spot();
+}
+
+spot();
+
+// Auto slide every 5 seconds
+spotTimer = setInterval(nextSpot, 5000);
+// leaderboard
+const nk=n=>String(n).trim().toLowerCase();
+const EM=['🐯','🐸','🦉','🐳','🦖','🦩','🐧','🦔'],hs=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)>>>0;
+function people(){const m=new Map();
+ if(!FH)E.forEach(x=>m.set(nk(x.n),{n:x.n,e:x.e,c:x.c,d:x.d,p:x.p0}));
+ K.forEach(k=>{const key=nk(k.t);let o=m.get(key);
+  if(!o){const x=E.find(y=>nk(y.n)===key),h=hs(key);o=x?{n:x.n,e:x.e,c:x.c,d:x.d,p:0}:{n:k.t.trim(),e:EM[h%EM.length],c:cols[h%6],d:'Team',p:0};m.set(key,o)}
+  o.p+=25});
+ return[...m.values()].sort((a,b)=>b.p-a.p)}
+function fillNames(){const ns=[...new Set([...E.map(x=>x.n),...K.map(k=>k.t.trim()),...C.map(c=>c.f)])];const o=ns.map(n=>`<option value="${esc(n)}"></option>`).join('');const sel=$('#kto');if(!sel.options.length)sel.innerHTML='<option value="" disabled selected>Choose a teammate…</option>'+E.map(x=>x.n).sort().map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');$('#names').innerHTML='<option value="Everyone"></option>'+o}
+function board(){setTimeout(chat,0);fillNames();const L=people();updateRockstar();
+ if(!L.length){$('#pod').innerHTML='';$('#board').innerHTML='<div class="row"><small>No points yet. Send kudos to give someone 25 points! 🎉</small></div>';return}
+ const t=[L[1],L[0],L[2]],h=[110,150,85],md=['🥈','🥇','🥉'];
+ $('#pod').innerHTML=t.map((x,i)=>x?`<div>${av(x)}<small>${esc(first(x.n))}</small><div class="bar" style="background:${x.c};height:${h[i]}px">${md[i]}<br>${x.p}</div></div>`:'').join('');
+ $('#board').innerHTML=L.slice(3,5).map((x,i)=>`<div class="row"><b style="width:22px">${i+4}</b>${av(x)}<div class="grow"><b>${esc(x.n)}</b><br><small>${esc(x.d)}</small></div><b>${x.p} pts</b></div>`).join('')}
+
+// kudos
+// ---- Storage: shared JSON file (File System Access API) + browser backup ----
+// Save kudos-data.json in a OneDrive/SharePoint-synced folder so everyone shares it.
+const FS=!!window.showOpenFilePicker;
+const FT=[{description:'Kudos data',accept:{'application/json':['.json']}}];
+let FH=null,NEEDREC=null,lastMod=0,FC=[];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ME=()=>{let n='';try{n=localStorage.getItem('hooray-me')||''}catch(e){}if(!n){n=(prompt('Your name for kudos (shown to the team):')||'').trim()||'Someone';try{localStorage.setItem('hooray-me',n)}catch(e){}}return n};
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('hooray',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const hget=async()=>{try{const d=await idb();return await new Promise(res=>{const q=d.transaction('h').objectStore('h').get('fh');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}catch(e){return null}};
+const hset=async h=>{try{const d=await idb();d.transaction('h','readwrite').objectStore('h').put(h,'fh')}catch(e){}};
+async function pull(){const had=new Set(C.map(x=>x.id));K=await readF();C=FC;chatNew(had)}
+async function perm(h,ask){const o={mode:'readwrite'};if(await h.queryPermission(o)==='granted')return true;return ask&&(await h.requestPermission(o))==='granted'}
+const clean=a=>(Array.isArray(a)?a:[]).filter(k=>k&&k.id&&k.t&&k.m).map(k=>({id:String(k.id),ts:+k.ts||0,f:String(k.f||'Someone'),t:String(k.t),b:String(k.b||''),m:String(k.m),l:+k.l||0}));
+const cleanC=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&x.m&&x.f).map(x=>({id:String(x.id),ts:+x.ts||0,f:String(x.f),to:String(x.to||'Everyone'),m:String(x.m)}));
+const mergeC=(a,b)=>{const m=new Map();[...a,...b].forEach(x=>m.set(x.id,x));return[...m.values()].sort((x,y)=>x.ts-y.ts).slice(-300)};
+const merge=(a,b)=>{const m=new Map();[...a,...b].forEach(k=>{const o=m.get(k.id);m.set(k.id,o?{...o,...k,l:Math.max(o.l,k.l)}:k)});return[...m.values()].sort((x,y)=>(y.ts||0)-(x.ts||0))};
+async function readF(){const f=await FH.getFile();lastMod=f.lastModified;const t=await f.text();if(!t.trim()){FC=[];return[]}const j=JSON.parse(t);FC=cleanC(j.chat);return clean(j.kudos)}
+async function writeF(){const cur=await readF().catch(()=>[]);K=merge(cur,K);C=mergeC(FC,C);const w=await FH.createWritable();await w.write(JSON.stringify({kudos:K,chat:C},null,1));await w.close();lastMod=(await FH.getFile()).lastModified}
+const lsave=()=>{try{localStorage.setItem('hooray-kudos',JSON.stringify(K));localStorage.setItem('hooray-chat',JSON.stringify(C))}catch(e){}};
+async function persist(){lsave();if(!FH)return true;try{await writeF();lsave();pts();kudos();board();return true}catch(e){toast('Could not write to the data file. Try reconnecting it.');return false}}
+function pts(){const m=new Map(people().map(o=>[nk(o.n),o.p]));E.forEach(x=>x.p=m.get(nk(x.n))||0)}
+function setSync(){const v=(id,on)=>$(id).style.display=on?'':'none',idle=!FH&&!NEEDREC;
+$('#sync').textContent=FH?'📁 Shared file: '+FH.name:NEEDREC?'🔒 Reconnect to sync':'💾 This browser only';
+v('#fopen',FS&&idle);v('#fnew',FS&&idle);v('#frec',!!NEEDREC);v('#fim',!FS)}
+async function attach(h){FH=h;NEEDREC=null;await hset(h);await pull();lsave();pts();kudos();board();setSync()}
+$('#fopen').onclick=async()=>{try{const[h]=await showOpenFilePicker({types:FT});if(!await perm(h,true))return;await attach(h);toast('Connected ✓ Everyone on this file sees the same kudos')}catch(e){if(e.name!=='AbortError')toast('Could not open that file. Is it a kudos JSON file?')}};
+$('#fnew').onclick=async()=>{try{const h=await showSaveFilePicker({suggestedName:'kudos-data.json',types:FT});if(!await perm(h,true))return;FH=h;NEEDREC=null;K=[];C=[];FC=[];await hset(h);await writeF();pts();kudos();board();setSync();toast('Data file created ✓ Share it with your team')}catch(e){if(e.name!=='AbortError')toast('Could not create the file')}};
+$('#frec').onclick=async()=>{try{const h=NEEDREC;if(await perm(h,true)){await attach(h);toast('Reconnected ✓')}}catch(e){toast('Could not reconnect. Open the file again.')}};
+$('#fex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({kudos:K,chat:C},null,1)],{type:'application/json'}));a.download='kudos-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#fim').onclick=()=>$('#fimp').click();
+$('#fimp').onchange=async e=>{try{const t=await e.target.files[0].text();const jj=JSON.parse(t);K=merge(clean(jj.kudos),K);C=mergeC(cleanC(jj.chat),C);await persist();pts();kudos();board();toast('Imported ✓')}catch(x){toast('That file is not valid kudos JSON')}e.target.value=''};
+setInterval(async()=>{if(!FH)return;try{const f=await FH.getFile();if(f.lastModified!==lastMod){await pull();lsave();pts();kudos();board()}}catch(e){}},15000);
+
+// kudos
+function kudos(){$('#kfeed').innerHTML=K.length?K.map((k,i)=>`<div class="k"><b>${esc(k.f)}</b> → <b>${esc(k.t)}</b> <span class="tag">${esc(k.b)}</span><div class="m"></div><button data-l="${i}">👏 ${k.l}</button></div>`).join(''):'<div class="k">No kudos yet. Be the first to send one!</div>';
+ document.querySelectorAll('#kfeed .m').forEach((d,i)=>d.textContent=K[i].m)}
+$('#kfeed').onclick=e=>{const i=e.target.dataset.l;if(i!=null){K[i].l++;kudos();persist()}};
+$('#kf').onsubmit=async e=>{e.preventDefault();let t=$('#kto').value.trim();if(!t)return;const f=ME();
+ if(nk(t)===nk(f)){toast('Kudos are for teammates, not yourself 😄');return}
+ const known=[...E.map(x=>x.n),...K.map(k=>k.t)].find(n=>nk(n)===nk(t));if(known)t=known;
+ const k={id:uid(),ts:Date.now(),f,t,b:$('#kb').value,m:$('#km').value.trim(),l:0};K.unshift(k);$('#km').value='';$('#kto').value='';pts();kudos();board();confetti();
+ const ok=await persist();if(ok)toast(`+25 points for ${first(t)} 🎉`+(FH?' Saved ✓':''))};
+
+
+// Feedback & suggestions → email to Nefla
+const FB_TO='Nefla@Dell.onmicrosoft.com';
+$('#fbForm').onsubmit=e=>{e.preventDefault();
+  const type=$('#fbType').value,subj=$('#fbSubj').value.trim(),msg=$('#fbMsg').value.trim();
+  if(!subj||!msg)return;
+  let who='';try{who=JSON.parse(sessionStorage.getItem('rh_demo_user')).name||''}catch(x){}
+  const body=`Type: ${type}\nFrom: ${who||'Team member'}\n\n${msg}\n\n— Sent via Nefla Recognition Intelligence Hub`;
+  const a=document.createElement('a');
+  a.href=`mailto:${FB_TO}?subject=${encodeURIComponent('['+type.replace(/^\S+\s/,'')+'] '+subj)}&body=${encodeURIComponent(body)}`;
+  a.click();
+  $('#fbForm').reset();
+  toast('Opening Outlook… click Send to deliver 📧');
+};
+
+// chat (shared through the data file, so teammates see and reply to real messages)
+let C=[{id:'c0',ts:1,f:'Nicole Carvalho',to:'Everyone',m:'Welcome to Product Lifecyle Team Hub! Say hi to the team 👋'}],unread=0;
+const myName=()=>{try{return localStorage.getItem('hooray-me')||''}catch(e){return''}};
+const toMe=x=>{const me=myName().trim().toLowerCase(),t=x.to.trim().toLowerCase();return !!me&&(t===me||t===me.split(' ')[0])};
+const ago=t=>{if(!t||t<1e6)return'';const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
+function badge(){const b=$('#ub');b.style.display=unread?'':'none';b.textContent=unread+' new';document.title=(unread?'('+unread+') ':'')+'Hooray HQ – Recognition Dashboard'}
+function chatNew(had){if(!had.size)return;const me=myName(),n=C.filter(x=>!had.has(x.id)&&x.f!==me&&(x.to==='Everyone'||toMe(x)));if(!n.length)return;unread+=n.length;badge();toast('💬 '+first(n[n.length-1].f)+(toMe(n[n.length-1])?' sent you a greeting':' posted a greeting')+(n.length>1?' (+'+(n.length-1)+' more)':''))}
+function chat(){const el=$('#chat'),me=myName(),keep=el.scrollHeight-el.scrollTop-el.clientHeight<80||!el.children.length;
+$('#whoami').textContent='👤 You: '+(me||'set your name');
+if(!C.length){el.innerHTML='<div class="b them">No greetings yet. Send the first one! 👋</div>';return}
+el.innerHTML=C.map((x,i)=>{const mine=me&&x.f===me;return `<div class="b ${mine?'me':'them'}${!mine&&toMe(x)?' tome':''}"><span class="who"></span><div class="t"></div>${mine?'':`<button class="rp" data-r="${i}" type="button">↩ Reply</button>`}</div>`}).join('');
+[...el.children].forEach((d,i)=>{d.querySelector('.who').textContent=C[i].f+' → '+C[i].to+(ago(C[i].ts)?' · '+ago(C[i].ts):'');d.querySelector('.t').textContent=C[i].m});
+if(keep)el.scrollTop=1e5}
+$('#quick').innerHTML=['🎂 Happy birthday!','🎉 Congrats on the milestone!','👏 Great job today!','💪 You’ve got this!'].map(t=>`<button type="button" class="chip">${t}</button>`).join('');
+$('#quick').onclick=e=>{if(e.target.classList.contains('chip')){$('#cm').value=e.target.textContent;$('#cm').focus()}};
+$('#whoami').onclick=()=>{const n=(prompt('Your name (so teammates know who’s writing):',myName())||'').trim();if(n){try{localStorage.setItem('hooray-me',n)}catch(e){}chat()}};
+$('#chat').onclick=e=>{const i=e.target.dataset.r;if(i!=null){$('#cto').value=C[i].f;$('#cm').focus()}};
+$('#cf').onsubmit=async e=>{e.preventDefault();const v=$('#cm').value.trim();if(!v)return;const x={id:uid(),ts:Date.now(),f:ME(),to:$('#cto').value.trim()||'Everyone',m:v};C.push(x);$('#cm').value='';chat();$('#chat').scrollTop=1e5;
+ const ok=await persist();if(ok&&FH)toast('Sent ✓ '+first(x.to)+' will see it within seconds')};
+new IntersectionObserver(en=>{if(en[0].isIntersecting&&!document.hidden&&unread){unread=0;badge()}},{threshold:.5}).observe($('#chat'));
+
+//Rockstar
+function updateRockstar(){
+
+    const ranking = people();
+
+    if(!ranking.length){
+        document.getElementById("rockstarName").textContent = "No Winner Yet";
+        return;
+    }
+
+    const winner = ranking[0];
+
+    document.getElementById("rockstarAvatar").textContent = ini(winner.n);
+
+    document.getElementById("rockstarName").textContent =
+        winner.n;
+
+    document.getElementById("rockstarTitle").textContent =
+        "Highest recognition points earned";
+
+    document.getElementById("rockstarPoints").textContent =
+        winner.p + " Points";
+}
+
+// Nefla AI (on-page natural language search)
+const SG=[
+"Who hasn't received recognition recently?",
+"Suggest people to appreciate",
+"Who may be overlooked?",
+"Recognition trends this month",
+];$('#chips').innerHTML=SG.map(s=>`<button class="chip">${s}</button>`).join('');
+$('#chips').onclick=e=>{if(e.target.classList.contains('chip')){$('#q').value=e.target.textContent;ask()}};
+$('#aiForm').onsubmit=e=>{e.preventDefault();ask()};
+
+
+// ================= Recognition Insights (isolated) =================
+const NeflaInsights = (() => {
+  const DAY = 864e5;
+  const toks = s => String(s || '').toLowerCase().replace(/\d+/g, '')
+    .replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+
+  // Match a kudos email (e.g. farhan.ahmed3@dell.com) to an employee in E
+  const cache = {};
+  function empOf(email){
+    email = String(email || '').toLowerCase();
+    if(email in cache) return cache[email];
+    const m = (window.rhTeam || []).find(t => t.email === email);
+    const names = [email.split('@')[0].replace(/[._]/g, ' '), ...(m ? [m.name, ...(m.aliases || [])] : [])];
+    let hit = null;
+    for(const n of names){
+      const a = toks(n); if(!a.length) continue;
+      hit = E.find(x => { const b = toks(x.n); return a.every(t => b.some(u => u === t || u.startsWith(t))); });
+      if(hit) break;
+    }
+    return (cache[email] = hit || null);
+  }
+
+  // Kudos saved by the login add-on
+  const kudosList = () => {
+    try { return (JSON.parse(localStorage.getItem('rh_demo_data_v1')) || {}).kudos || []; }
+    catch(e){ return []; }
+  };
+
+  function stats(){
+    const now = Date.now(), d = new Date();
+        const mStart  = now - 30*DAY;   // last 30 days
+    const pmStart = now - 60*DAY;   // the 30 days before that
+    const map = new Map(E.map(x => [x, { e:x, last:0, total:0, month:0, d30:0, given30:0, pts:0 }]));
+    let month = 0, prev = 0;
+    const givers = new Set(), dept = {};
+    for(const k of kudosList()){
+      const t = Date.parse(k.date) || 0;
+      const from = map.get(empOf(k.from)), to = map.get(empOf(k.to));
+      if(t >= mStart){ month++; givers.add(k.from); } else if(t >= pmStart) prev++;
+      if(from){ from.pts += 5; if(now - t <= 30*DAY) from.given30++; }
+      if(to){
+        to.pts += 25; to.total++; to.last = Math.max(to.last, t);
+        if(now - t <= 30*DAY) to.d30++;
+        if(t >= mStart){ to.month++; dept[to.e.d] = (dept[to.e.d] || 0) + 1; }
+      }
+    }
+    const S = [...map.values()];
+    S.forEach(s => s.days = s.last ? Math.floor((now - s.last) / DAY) : Infinity);
+    return { S, month, prev, givers, dept };
+  }
+
+  const median = a => { const s = [...a].sort((x,y) => x-y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2) : 0; };
+  const ago = d => d === Infinity ? 'never recognized' : d === 0 ? 'recognized today' : `last recognized ${d}d ago`;
+  const card = (x, note) => `<div class="mini">${av(x)}<div><b>${x.n}</b><small>${note}</small></div></div>`;
+  const wrap = (title, cards, foot = '') => `
+    <div class="sum">🤖 Nefla AI • ${title}</div>
+    <div class="rg">${cards || '<small>No matches 🎉</small>'}</div>
+    ${foot ? `<div class="sum" style="opacity:.75;font-size:.85em">${foot}</div>` : ''}`;
+
+  function route(q){
+    const rec = /recogni|kudos|thank|shout|appreciat|praise/;
+    if(/milestone/.test(q)) return 'milestone';
+    if(/at risk|overlook|forgotten|unrecogni[sz]ed|falling through|left out/.test(q)) return 'risk';
+    if(/not received|hasn'?t|haven'?t|has not|have not|never|without/.test(q) && rec.test(q)) return 'none';
+    if((/trend|summary|overview|insight|stats/.test(q) && rec.test(q)) || /recognition this month/.test(q)) return 'trend';
+    if(/suggest|recommend|deserve|who should (we |i )?(thank|recogni|appreciate)|who to (thank|recogni)/.test(q)) return 'suggest';
+    return null;
+  }
+
+  function render(type){
+    if(type === 'milestone'){
+      const L = E.filter(x => yrs(x) > 0 && yrs(x) % 5 === 0).sort((a,b) => yrs(b) - yrs(a));
+      return wrap(`${L.length} employee(s) reaching a 5-year milestone this year`,
+        L.map(x => card(x, `🎖️ ${yrs(x)} years at Dell`)).join(''));
+    }
+
+    const { S, month, prev, givers, dept } = stats();
+    const medP = median(S.map(s => s.pts));
+    const maxP = Math.max(1, ...S.map(s => s.pts));
+
+    if(type === 'none'){
+      const L = S.filter(s => s.d30 === 0).sort((a,b) => b.days - a.days);
+      return wrap(`${L.length} employee(s) with no recognition in the last 30 days`,
+        L.map(s => card(s.e, `${ago(s.days)} • ${s.e.r}`)).join(''));
+    }
+
+    if(type === 'risk'){
+      const L = S.map(s => {
+        const why = []; let score = 0;
+        if(s.total === 0){ score += 3; why.push('never recognized'); }
+        else if(s.days > 60){ score += 2; why.push(`${s.days}d since last kudos`); }
+        else if(s.d30 === 0){ score += 1; why.push('none in 30d'); }
+        if(yrs(s.e) === 0){ score += 1; why.push('new hire'); }
+        if(yrs(s.e) >= 5 && s.days > 60){ score += 1; why.push('long tenure, quiet lately'); }
+        if(s.given30 > 0 && s.d30 === 0){ score += 1; why.push('gives kudos, gets none'); }
+        return { s, score, why };
+      }).filter(r => r.score >= 2).sort((a,b) => b.score - a.score).slice(0, 8);
+      return wrap(`${L.length} employee(s) who may be overlooked`,
+        L.map(r => card(r.s.e, r.why.join(' • '))).join(''),
+        'Based on kudos timing and tenure only. Use as a prompt to check in, not as a performance judgment.');
+    }
+
+       if(type === 'trend'){
+      const recipients = S.filter(s => s.month > 0);
+      const coverage = E.length ? Math.round(recipients.length / E.length * 100) : 0;
+      const top = [...recipients].sort((a,b) => b.month - a.month).slice(0, 3);
+      const topDept = Object.entries(dept).sort((a,b) => b[1] - a[1])[0];
+      const quiet = S.filter(s => s.d30 === 0).length;
+      let change = '';
+      if(prev && month){
+        const pct = Math.round((month - prev) / prev * 100);
+        change = ` (${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct)}% vs previous 30 days)`;
+      } else if(prev) change = ` (${prev} in the previous 30 days)`;
+      else if(month) change = ' (first kudos activity 🎉)';
+      return `
+        <div class="sum">🤖 Nefla AI • Recognition trends (last 30 days)</div>
+        <ul style="margin:.5em 0 .75em 1.2em;line-height:1.6">
+          <li><b>${month}</b> kudos sent${change}</li>
+          <li><b>${recipients.length}</b> people recognized (<b>${coverage}%</b> of team)</li>
+          <li><b>${givers.size}</b> unique people giving kudos</li>
+          ${topDept ? `<li>Most recognized area: <b>${topDept[0]}</b> (${topDept[1]})</li>` : ''}
+          <li><b>${quiet}</b> people with no recognition in 30 days</li>
+        </ul>
+        <div class="sum">Top recipients</div>
+        <div class="rg">${top.map(s => card(s.e, `${s.month} kudos`)).join('') || '<small>No kudos in the last 30 days</small>'}</div>`;
+    }
+
+    if(type === 'suggest'){
+      const L = S.map(s => {
+        const why = [];
+        let score = s.pts / maxP * 3;
+        if(s.pts > 0 && s.pts >= medP) why.push(`${s.pts} pts`);
+        if(s.given30 > 0){ score += Math.min(s.given30, 4) * 0.5; why.push(`gave ${s.given30} kudos`); }
+        if(s.d30 === 0){ score += 2; why.push(ago(s.days)); }
+        else if(s.d30 === 1) score += 1;
+        else score -= s.d30 * 0.5;
+        return { s, score, why };
+      }).sort((a,b) => b.score - a.score).slice(0, 3);
+      return wrap('3 suggested people to appreciate',
+        L.map(r => card(r.s.e, r.why.join(' • ') || r.s.e.r)).join(''),
+        'Ranked by peer support relative to recent recognition. Add your own context before sending kudos.');
+    }
+    return '';
+  }
+
+  return { route, render };
+})();
+
+
+function ask(){
+  const q = $('#q').value.toLowerCase().trim();
+  if(!q) return;
+
+  let L = [...E];
+  let why = [];
+  let mode = '';
+
+    try {
+    const ins = NeflaInsights.route(q);
+    if(ins){
+      $('#ans').style.display = 'block';
+      $('#ans').innerHTML = NeflaInsights.render(ins);
+      return;
+    }
+  } catch(err){
+    console.error('Nefla insights error:', err);
+  }
+
+  // Number-only query, e.g. "5" → employees with exactly 5 years
+  const yearOnly = q.match(/^([1-9]|[12][0-9]|30)$/);
+  if(yearOnly){
+    const years = Number(yearOnly[1]);
+    L = L.filter(x => yrs(x) === years);
+    why.push(`${years} years tenure`);
+  }
+
+  const has = r => r.test(q);
+  const isB=
+      q.includes('birthday')
+   || q.includes('birth')
+   || q.includes('bday');
+ const isA=
+      q.includes('anniversary')
+   || q.includes('anniv')
+   || q.includes('joined')
+   || q.includes('tenure');
+  const isT=has(/top|leader|point|contributor|best/);
+    const isK=has(/kudos|recognition|thank|shoutout|received|receive/);
+
+  // Senior Analyst
+  if(q.includes('senior analyst')){
+      L=L.filter(x=>x.r.toLowerCase().includes('senior analyst'));
+      why.push('Senior Analysts');
+  }
+
+  // Analyst
+  else if(q.includes('analyst')){
+      L=L.filter(x=>x.r.toLowerCase().includes('analyst'));
+      why.push('Analysts');
+  }
+
+  // Product Lifecycle
+  if(q.includes('product lifecycle')){
+      L=L.filter(x=>x.d.toLowerCase().includes('product lifecycle'));
+      why.push('Product Lifecycle');
+  }
+
+  // This year
+  if(has(/this year|new hire|newest/)){
+      L=L.filter(x=>yrs(x)==0);
+      why.push('Joined this year');
+  }
+
+// Years / Tenure search
+const y = q.match(/(\d+)\s*years?/);
+
+if (y) {
+
+    const years = parseInt(y[1]);
+
+    if (
+        q.includes('exactly') ||
+        q.includes('only') ||
+        q.includes('with') ||
+        q.includes('has')
+    ) {
+
+        L = L.filter(x => yrs(x) === years);
+        why.push(`Exactly ${years} years`);
+
+    } else {
+
+        L = L.filter(x => yrs(x) >= years);
+        why.push(`${years}+ years`);
+
+    }
+}
+
+  // Birthdays
+  const m=MN.findIndex(x=>q.includes(x));
+
+  if(m>-1){
+      L=L.filter(x=>x.b[0]===m+1);
+      why.push(MN[m]);
+console.log("Filtered birthdays:", L.map(x => x.n));
+  }
+
+  if(q.includes('upcoming birthday')){
+      L=L.filter(x=>dd(x)<=30);
+  }
+
+  // Name search
+  const nm=E.filter(x=>{
+   const full=x.n.toLowerCase();
+   return q.includes(full);
+});
+
+  if(nm.length){
+      L=nm;
+      why.push('Name match');
+  }
+
+  // Kudos Search
+    // Kudos Search (uses the new Kudos wall data)
+  if(isK && window.rhKudosLookup){
+      $('#ans').style.display='block';
+      $('#ans').innerHTML=window.rhKudosLookup(q);
+      return;
+  }
+
+  // Top contributors
+  if(isT){
+
+     L.sort((a,b)=>b.p-a.p);
+
+     mode='p';
+
+     L=L.slice(0,5);
+  }
+
+const isLongest =
+      q.includes('most years')
+   || q.includes('longest')
+   || q.includes('longest serving')
+   || q.includes('been here the longest')
+   || q.includes('highest tenure')
+   || q.includes('most tenure');
+
+if(isLongest){
+
+    const maxYears = Math.max(...E.map(x => yrs(x)));
+
+    L = E.filter(x => yrs(x) === maxYears);
+
+    why.push(`Longest tenure (${maxYears} years)`);
+
+    mode = 'a';
+}
+
+// Anniversaries
+ else if(isA){
+
+    L.sort((a,b)=>yrs(b)-yrs(a));
+
+    mode='a';
+
+    // Show Top 5 only
+    L = L.slice(0,5);
+}
+
+
+  // Birthdays
+  if(isB){
+
+      L.sort((a,b)=>dd(a)-dd(b));
+
+      mode='b';
+  }
+
+  const out=L.map(x=>`
+      <div class="mini">
+          ${av(x)}
+          <div>
+              <b>${x.n}</b>
+              <small>
+              ${
+                mode==='p'
+                  ? x.p+' pts'
+                  : mode==='a'
+                  ? `${yrs(x)} years at Dell`
+                  : x.r
+              }
+              </small>
+          </div>
+      </div>
+  `).join('');
+
+  $('#ans').style.display='block';
+
+  $('#ans').innerHTML=
+  `<div class="sum">
+      🤖 Nefla AI found ${L.length} result(s)
+      ${why.length ? ' • ' + why.join(' • ') : ''}
+   </div>
+   <div class="rg">${out}</div>`;
+}
+
+(async()=>{try{const c=localStorage.getItem('hooray-kudos');if(c)K=clean(JSON.parse(c));const cc=localStorage.getItem('hooray-chat');if(cc)C=cleanC(JSON.parse(cc))}catch(e){}
+ const h=FS?await hget():null;
+ if(h){try{if(await perm(h,false)){FH=h;await pull();lsave()}else NEEDREC=h}catch(e){FH=null;NEEDREC=h}}
+ pts();cel();spot();board();kudos();setSync()})();
+$('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#130F2E';r.dataset.theme=d?'light':'dark'};
+</script>
+<!-- ===================== RH DEMO ADD-ON START ===================== -->
+<style>
+    /* ---------- Login page ---------- */
+  #rhLogin { position:fixed; inset:0; z-index:99999; display:grid; place-items:center; overflow:hidden;
+             font-family:Nunito, system-ui, sans-serif; color:#fff;
+             background:linear-gradient(120deg,#7C5CFF,#FF6FB1,#5CC8FF,#7C5CFF);
+             background-size:300% 300%; animation:rhBg 16s ease infinite; transition:opacity .6s, transform .6s; }
+  @keyframes rhBg { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+  #rhLogin.rh-out { opacity:0; transform:scale(1.04); }
+
+  /* Soft glowing blobs */
+  #rhLogin .rh-blob { position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; }
+  #rhLogin .b1 { width:420px; height:420px; background:#FFD23F; top:-120px; left:-100px; }
+  #rhLogin .b2 { width:380px; height:380px; background:#2EE6A6; bottom:-140px; right:-80px; }
+
+  /* Floating emoji */
+  #rhLogin .rh-float span { position:absolute; bottom:-60px; opacity:.75; animation:rhFloat linear infinite; }
+  @keyframes rhFloat { to { transform:translateY(-115vh) rotate(360deg); } }
+
+  /* Glass card */
+  #rhLogin .rh-lcard { position:relative; width:min(440px,92vw); padding:36px 32px 26px; text-align:center;
+                       background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.45);
+                       border-radius:28px; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+                       box-shadow:0 25px 60px rgba(27,23,64,.35); animation:rhIn .7s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes rhIn { from { opacity:0; transform:translateY(30px) scale(.95); } }
+  #rhLogin .rh-logo { width:84px; height:84px; margin:-78px auto 10px; display:grid; place-items:center;
+                      font-size:44px; background:#FFD23F; border:5px solid #fff; border-radius:26px;
+                      box-shadow:0 10px 25px rgba(0,0,0,.2); animation:rhWob 3s ease-in-out infinite; }
+  @keyframes rhWob { 50% { transform:rotate(-8deg) scale(1.06); } }
+  #rhLogin .rh-hello { font-weight:800; opacity:.9; }
+  #rhLogin h1 { margin:2px 0 6px; font:700 2rem/1.1 Fredoka, Nunito, sans-serif; }
+  #rhLogin p { margin:0 0 14px; opacity:.92; }
+
+  #rhLogin .rh-feat { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:20px; }
+  #rhLogin .rh-feat span { background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.4);
+                           border-radius:99px; padding:3px 11px; font:700 .8rem Nunito; }
+
+  #rhLogin form { text-align:left; }
+  #rhLogin label { font-weight:800; font-size:.85rem; }
+  #rhLogin .rh-field { display:flex; align-items:center; gap:8px; margin:6px 0; padding:0 14px;
+                       background:#fff; border-radius:14px; border:2px solid transparent; transition:.2s; }
+  #rhLogin .rh-field:focus-within { border-color:#FFD23F; box-shadow:0 0 0 4px rgba(255,210,63,.35); }
+  #rhLogin .rh-field input { flex:1; border:0; outline:0; padding:13px 0; font:600 1rem Nunito;
+                             color:#1B1740; background:transparent; min-width:0; }
+  #rhLogin .rh-err { min-height:1.4em; font-weight:700; font-size:.88rem; color:#FFE45C; margin-bottom:6px; }
+
+  #rhLogin .rh-go { width:100%; padding:13px; border:0; border-radius:14px; cursor:pointer;
+                    background:#1B1740; color:#fff; font:700 1.05rem Fredoka, Nunito, sans-serif;
+                    box-shadow:0 8px 20px rgba(27,23,64,.35); transition:transform .15s, box-shadow .15s; }
+  #rhLogin .rh-go:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(27,23,64,.45); }
+  #rhLogin .rh-go span { display:inline-block; transition:transform .2s; }
+  #rhLogin .rh-go:hover span { transform:translateX(4px); }
+  #rhLogin .rh-foot { display:block; margin-top:14px; opacity:.8; font-size:.8rem; }
+
+  /* Wrong email: shake */
+  #rhLogin .rh-shake { animation:rhShake .45s; }
+  @keyframes rhShake { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    #rhLogin, #rhLogin * { animation:none !important; }
+    #rhLogin .rh-float { display:none; }
+  }
+
+  /* ---------- Layout ---------- */
+  #rhApp { margin:16px 0; grid-column:1 / -1; width:100%; box-sizing:border-box; }
+  .rh-userbar { display:flex; gap:10px; align-items:center; justify-content:flex-end; flex-wrap:wrap; margin:10px 0; }
+  .rh-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .rh-card { background:rgba(127,127,127,.08); border-radius:14px; padding:18px; margin:16px 0; }
+  .rh-card h2 { margin-top:0; }
+  .rh-muted { opacity:.75; font-size:.9rem; }
+  .rh-form { display:grid; gap:10px; margin:10px 0 16px; }
+  .rh-form select, .rh-form textarea { padding:10px; border-radius:8px; border:1px solid #bbb; font:inherit; }
+  .rh-form textarea { min-height:70px; resize:vertical; }
+  .rh-checks { display:flex; gap:16px; flex-wrap:wrap; font-size:.9rem; }
+  .rh-btn { padding:9px 14px; border:0; border-radius:8px; background:#0b3d91; color:#fff; cursor:pointer; font:inherit; }
+  .rh-btn.rh-light { background:#e5e7eb; color:#111; }
+  .rh-mini { padding:3px 8px; border:0; border-radius:6px; background:rgba(127,127,127,.2); cursor:pointer;
+             font-size:.8rem; color:inherit; }
+  .rh-feed { display:grid; gap:10px; max-height:420px; overflow:auto; }
+  .rh-item { background:rgba(127,127,127,.12); border-radius:10px; padding:10px 12px; }
+  .rh-item p { margin:8px 0 6px; white-space:pre-wrap; }
+  .rh-item small { opacity:.7; }
+  .rh-ihead { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .rh-badge { margin-left:auto; font-size:.8rem; padding:2px 8px; border-radius:999px; background:rgba(127,127,127,.2); }
+  .rh-actions { display:flex; gap:6px; margin-top:6px; }
+  .rh-me { display:flex; align-items:center; gap:8px; }
+
+  /* ---------- Avatars ---------- */
+  .rh-av { position:relative; display:inline-grid; place-items:center; flex:0 0 auto;
+           width:var(--s,36px); height:var(--s,36px); border-radius:50%; overflow:hidden;
+           color:#fff; font-weight:700; line-height:1; font-size:calc(var(--s,36px) * .38); }
+  .rh-av img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .rh-av-host { position:relative; overflow:hidden; }
+  .rh-av-host > .rh-av { position:absolute; inset:0; width:100%; height:100%; font-size:.55em; }
+
+  /* ---------- Photo picker ---------- */
+  .rh-pick { display:flex; flex-wrap:wrap; gap:8px; }
+  .rh-pick-btn { display:flex; flex-direction:column; align-items:center; gap:6px; width:88px; padding:8px 4px;
+                 border:2px solid transparent; border-radius:12px; background:rgba(127,127,127,.12);
+                 color:inherit; cursor:pointer; font:inherit; font-size:.78rem; text-align:center; }
+  .rh-pick-btn:hover { background:rgba(127,127,127,.22); }
+  .rh-pick-btn.sel { border-color:#7c5cff; background:rgba(124,92,255,.22); }
+
+  /* ---------- Leaderboard & spotlight ---------- */
+  .rh-row { display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px dashed rgba(127,127,127,.25); }
+  .rh-row:last-child { border-bottom:0; }
+  .rh-rank { width:24px; text-align:center; font-weight:700; }
+  .rh-rockstar { text-align:center; }
+  .rh-spot { position:relative; display:inline-block; margin:14px 0 4px; }
+  .rh-crown { position:absolute; top:-18px; left:50%; transform:translateX(-50%) rotate(-10deg); font-size:1.6rem; }
+  .rh-big { font-size:2.5rem; }
+  .rh-toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#111; color:#fff;
+              padding:10px 18px; border-radius:10px; opacity:0; transition:opacity .3s; pointer-events:none; z-index:99998; }
+  .rh-toast.show { opacity:1; }
+</style>
+
+<script> 
+(function () {
+  // ================= TEAM LIST (login) =================
+  // Keep emails in lowercase. "aliases" = other ways the name is written (e.g. in Celebrations).
+  const TEAM = [
+     { name: "Norsyahirah Abdul Ka",     email: "norsyahirah.abdul.ka@dell.com",     aliases: ["Abdul Ka,Norsyahirah"] },
+       { name: "Zul Aiman Najib",     email: "zul.aiman.najib@dell.com",     aliases: ["Najib, Zul Aiman"] },
+     { name: "Nicole Khoo",     email: "nicole.khoo@dell.com",     aliases: ["Khoo, Nicole"] },
+    { name: "Nicole Carvalho",     email: "nicole.carvalho@dell.com",     aliases: ["Carvalho, Nicole"] },
+    { name: "Fauzan Fadzil",   email: "fauzan.fadzil@dell.com",   aliases: ["Fadzil, Fauzan"] },
+    { name: "Farhan Ahmed",    email: "farhan.ahmed3@dell.com",   aliases: ["Ahmed3, Farhan"] },
+    { name: "Esha Shenchetty", email: "esha.shenchetty@dell.com", aliases: ["Shenchetty, Esha"] },
+    { name: "Norawatif Md Aizar", email: "norawatif.mdaizar@dell.com", aliases: ["Md Aizar, Norawatif"] },
+
+    { name: "Laura Maroneze",  email: "laura.maroneze1@dell.com", aliases: ["Maroneze, Laura"] },
+  ];
+
+  // ================= PHOTOS =================
+  const PHOTO_DIR  = "photos/";   // folder next to recognition.html
+  const PHOTO_EXT  = "jpg";       // team photos auto-load as photos/<email-before-@>.jpg
+  const AUTO_PHOTO = true;
+  // Extra photos by NAME (as written anywhere) or EMAIL. Use for people only in Celebrations.
+  const PHOTOS = {
+    // "Da Silva, Roberta": "roberta.dasilva.jpg",
+    // "Khairi Nizar": "khairi.nizar.png",
+    // "Raghu, Arun": "arun.raghu.jpg",
+  };
+  // ==========================================================
+
+  const USER_KEY = "rh_demo_user";
+  const DATA_KEY = "rh_demo_data_v1";
+  const POINTS = { received: 25, given: 5 };
+  const OLD_SECTIONS = ["Top contributors", "RockStar of the Month", "Kudos wall", "Greet chat"];
+    const PROTECTED = ["Birthdays", "Anniversaries", "Celebrations", "Inspire the team", "Hey team", "Employee Spotlight"];
+  const BADGES = ["🚀 Rocket Launcher", "🤝 Team Glue", "💡 Idea Machine", "🛟 Lifesaver", "🌈 Good Vibes"];
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  // ---------- Names ----------
+  const displayName = (n) => {
+    n = String(n || "").trim();
+    if (n.includes(",")) { const [last, first] = n.split(","); n = `${(first || "").trim()} ${last.trim()}`; }
+    return n.replace(/\d+/g, "").replace(/\s+/g, " ").trim();
+  };
+  // Order-independent key: "Da Silva, Roberta" == "Roberta Da Silva"
+  const keyOf = (n) => displayName(n).toLowerCase().replace(/[^\p{L}\s]/gu, " ")
+    .split(/\s+/).filter(Boolean).sort().join(" ");
+
+  const findMember = (email) =>
+    TEAM.find((m) => m.email === String(email || "").trim().toLowerCase()) || null;
+
+  window.rhTeam = TEAM;   // lets Nefla AI match kudos emails to employees
+  const TEAM_BY_KEY = {};
+  TEAM.forEach((m) => [m.name, ...(m.aliases || [])].forEach((n) => (TEAM_BY_KEY[keyOf(n)] = m)));
+
+  const PHOTO_MAP = {};
+  Object.entries(PHOTOS).forEach(([k, v]) =>
+    (PHOTO_MAP[k.includes("@") ? k.toLowerCase() : keyOf(k)] = v));
+
+  const nameFromEmail = (email) => String(email || "").split("@")[0].split(/[._]/)
+    .map((p) => p.replace(/\d+/g, "")).filter(Boolean)
+    .map((p) => p[0].toUpperCase() + p.slice(1).toLowerCase()).join(" ");
+  const nameOf = (email) =>
+    email === "everyone" ? "Everyone" : (findMember(email)?.name || nameFromEmail(email));
+  const getUser = () => {
+    try { const u = JSON.parse(sessionStorage.getItem(USER_KEY)); return u ? findMember(u.email) : null; }
+    catch { return null; }
+  };
+
+  // ---------- Avatar (same picture everywhere) ----------
+  function person(name, email) {
+    const member = (email && findMember(email)) || TEAM_BY_KEY[keyOf(name)] || null;
+    const display = displayName(member ? member.name : name);
+    const k = keyOf(name || display);
+    const em = member ? member.email : "";
+    const custom = PHOTO_MAP[k] || (member && PHOTO_MAP[keyOf(member.name)]) || (em && PHOTO_MAP[em]);
+    const photo = custom
+      ? (/^(https?:|data:|\.{0,2}\/)/.test(custom) ? custom : PHOTO_DIR + custom)
+      : (em && AUTO_PHOTO ? `${PHOTO_DIR}${em.split("@")[0]}.${PHOTO_EXT}` : "");
+    const toks = display.split(" ").filter(Boolean);
+    const initials = ((toks[0] || "?")[0] + (toks.length > 1 ? toks[toks.length - 1][0] : "")).toUpperCase();
+    const seed = em || keyOf(display);
+    let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) % 360;
+    return { display, photo, initials, color: `hsl(${h} 60% 48%)` };
+  }
+  function avatar(name, email, size = 36) {
+    const p = person(name, email);
+    return `<span class="rh-av" style="--s:${size}px;background:${p.color}" title="${esc(p.display)}">` +
+      `${esc(p.initials)}${p.photo ? `<img src="${esc(p.photo)}" alt="" onerror="this.remove()">` : ""}</span>`;
+  }
+  const everyoneAv = (size = 30) =>
+    `<span class="rh-av" style="--s:${size}px;background:#64748b">🌍</span>`;
+  const avOf = (email, size) => email === "everyone" ? everyoneAv(size) : avatar(nameOf(email), email, size);
+
+    // ================= EXISTING SECTIONS: swap emoji for photo (data untouched) =================
+  // Works for Celebrations (Birthdays / Anniversaries) AND your Employee Spotlight card.
+  const EMOJI_ONLY = /^[\p{Extended_Pictographic}\u200d\ufe0f\u{1F3FB}-\u{1F3FF}\s]+$/u;
+  const NAME_RE = /^\p{L}[\p{L} ,.'-]{1,40}$/u;
+  const STOP = new Set(["wish", "congrats", "birthdays", "anniversaries", "today", "send",
+                        "celebrations", "employee spotlight", "spotlight"]);
+
+  function sectionRoot(title) {
+    const head = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")]
+      .find((e) => e.textContent.includes(title) && !e.closest("#rhApp, #rhLogin"));
+    if (!head) return null;
+    return { head, root: head.closest("section, article, .card, .panel, .widget") || head.parentElement };
+  }
+
+  // Emoji avatars (or ones we already replaced, so they update if the name changes)
+  function emojiLeaves(root, head) {
+  return [...root.querySelectorAll("*")].filter((el) => {
+    if (head.contains(el) || el.closest("button, a, #rhApp, .rh-av")) return false;
+    if (el.dataset.rhAv) return true;
+    if (el.matches(".av, .big")) return true;   // ← add this line
+    if (el.children.length) return false;
+    const t = el.textContent.trim();
+    return t && t.length <= 12 && EMOJI_ONLY.test(t);
+  });
+}
+
+  function findRow(el, root) {
+    let row = el.parentElement;
+    for (let i = 0; i < 6 && row && row !== root; i++, row = row.parentElement) {
+      if ([...row.querySelectorAll("button, a")].some((b) => !b.contains(el))) return row;
+    }
+    return null;
+  }
+
+  function findName(scope, el, head) {
+    const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (el.contains(n) || head.contains(n) || n.parentElement.closest("button, a, .rh-av")) continue;
+      const t = n.textContent.trim().replace(/\s+/g, " ");
+      if (t && NAME_RE.test(t) && t.split(" ").length <= 5 && !STOP.has(t.toLowerCase())) return t;
+    }
+    return null;
+  }
+
+  function swap(el, name) {
+    if (el.dataset.rhName === name && el.querySelector(".rh-av")) return; // already done
+    el.dataset.rhAv = "1";
+    el.dataset.rhName = name;
+    el.classList.add("rh-av-host");
+    el.innerHTML = avatar(name, "", 0);
+  }
+
+  function enhanceExisting() {
+    // Celebrations: one avatar per row
+    const c = sectionRoot("Celebrations");
+    if (c) emojiLeaves(c.root, c.head).forEach((el) => {
+      const row = findRow(el, c.root); if (!row) return;
+      const name = findName(row, el, c.head); if (name) swap(el, name);
+    });
+
+    // Employee Spotlight: one big avatar, name is the first name text in the card
+    const s = sectionRoot("Employee Spotlight");
+    if (s) emojiLeaves(s.root, s.head).forEach((el) => {
+      const name = findName(s.root, el, s.head); if (name) swap(el, name);
+    });
+  }
+
+
+  function watchExisting() {
+    enhanceExisting();
+    // Your page builds Spotlight/Celebrations with JavaScript, so keep watching for changes
+    let t;
+    new MutationObserver(() => { clearTimeout(t); t = setTimeout(enhanceExisting, 150); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  // ---------- Data ----------
+  function load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(DATA_KEY)) || {};
+      return { kudos: Array.isArray(d.kudos) ? d.kudos : [], chat: Array.isArray(d.chat) ? d.chat : [] };
+    } catch { return { kudos: [], chat: [] }; }
+  }
+  const save = (d) => localStorage.setItem(DATA_KEY, JSON.stringify(d));
+
+  // ---------- Nefla AI: kudos lookup (used by the search box) ----------
+  window.rhKudosLookup = function (q) {
+    const d = load();
+    q = String(q || "").toLowerCase();
+    const STOPW = new Set(["kudos","how","many","much","did","does","has","have","get","got","receive",
+      "received","receives","from","who","whom","sent","send","give","gave","given","to","for","by","the",
+      "a","an","show","me","list","and","is","was","of","any","all","recognition","thanks","thank",
+      "shoutout","shoutouts","total","count","what","which","most","top"]);
+    const words = q.replace(/[^\p{L}\s]/gu, " ").split(/\s+/)
+      .filter((w) => w.length >= 2 && !STOPW.has(w));
+
+    // Everyone in TEAM or in the kudos data
+    const emails = [...new Set([...TEAM.map((m) => m.email), ...d.kudos.flatMap((k) => [k.from, k.to])])];
+    const people = emails.map((email) => ({ email, name: nameOf(email) }));
+
+    // Match by first name, last name or full name, in any order ("nicole", "khoo", "nicole khoo")
+    const hits = words.length ? people.filter((p) => {
+      const toks = keyOf(p.name).split(" ");
+      return words.some((w) => toks.some((t) => t === w || (w.length >= 3 && t.startsWith(w))));
+    }) : [];
+
+    // No name given: show who received the most kudos
+    if (!hits.length) {
+      const tally = {};
+      d.kudos.forEach((k) => (tally[k.to] = (tally[k.to] || 0) + 1));
+      const top = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      if (!top.length) return `<div class="sum">🤖 No kudos have been sent yet.</div>`;
+      return `<div class="sum">🤖 Kudos received by the team` +
+        (words.length ? ` (no name matched "${esc(words.join(" "))}")` : "") + `</div>
+        <div class="rg">${top.map(([e, n]) => `
+          <div class="mini">${avOf(e, 44)}<div><b>${esc(nameOf(e))}</b>
+            <small>${n} kudos received</small></div></div>`).join("")}</div>`;
+    }
+
+    // Name given: count, senders and messages
+    return hits.map((p) => {
+      const got = d.kudos.filter((k) => k.to === p.email);
+      const gave = d.kudos.filter((k) => k.from === p.email).length;
+      const by = {};
+      got.forEach((k) => (by[k.from] = (by[k.from] || 0) + 1));
+      const senders = Object.entries(by).sort((a, b) => b[1] - a[1])
+        .map(([e, n]) => `<span class="tag">${esc(nameOf(e))} ×${n}</span>`).join(" ");
+      const list = got.slice().reverse().map((k) => `
+        <div class="mini">${avOf(k.from, 40)}<div><b>From ${esc(nameOf(k.from))}</b>
+          <small>${esc(k.badge)} · ${new Date(k.date).toLocaleDateString()}</small>
+          <small style="display:block">"${esc(k.message)}"</small></div></div>`).join("");
+      return `<div class="sum">🤖 ${esc(p.name)} received <b>${got.length}</b> kudos
+          (${got.length * POINTS.received} pts) · gave ${gave}</div>
+        ${senders
+          ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${senders}</div>`
+          : `<p style="margin:0 0 10px">No kudos received yet.</p>`}
+        <div class="rg">${list}</div>`;
+    }).join(`<hr style="border:0;border-top:1px dashed var(--line);margin:14px 0">`);
+  };
+
+  function toast(msg) {
+    const t = $("rhToast"); if (!t) return;
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove("show"), 2500);
+  }
+
+  const TEAM_DL = "product.lifecycle@dell.com";   // used when sending to Everyone
+
+  // ---------- Email / Teams (only when the user chooses) ----------
+  function sendEmail(to, subject, body) {
+    const a = document.createElement("a");
+    a.href = `mailto:${to.join(",")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    a.click();
+  }
+  function sendTeams(to, body) {
+    window.open(`https://teams.microsoft.com/l/chat/0/0?users=${to.join(",")}&message=${encodeURIComponent(body)}`, "_blank");
+  }
+  const kudosText = (k) => ({
+    subject: `${k.badge} Kudos from ${nameOf(k.from)}`,
+    body: `Hi ${nameOf(k.to)},\n\nYou received kudos (${k.badge}) from ${nameOf(k.from)}:\n\n"${k.message}"\n\n— Nefla Recognition Intelligence Hub`,
+  });
+  const chatText = (c) => ({
+    subject: `Message from ${nameOf(c.from)}`,
+    body: `${c.message}\n\n— ${nameOf(c.from)} via Nefla Recognition Intelligence Hub`,
+  });
+
+  // ================= LOGIN PAGE (email only) =================
+    function showLogin() {
+    document.documentElement.style.overflow = "hidden";
+    const box = document.createElement("div");
+    box.id = "rhLogin";
+    const EMO = ["🎉", "🎂", "🏆", "⭐", "💜", "🎈", "👏", "🚀", "💡", "🌈"];
+    const floats = Array.from({ length: 18 }, (_, i) =>
+      `<span style="left:${Math.random() * 100}%;font-size:${18 + Math.random() * 26}px;` +
+      `animation-duration:${10 + Math.random() * 12}s;animation-delay:-${Math.random() * 20}s">` +
+      `${EMO[i % EMO.length]}</span>`).join("");
+    const h = new Date().getHours();
+    const greet = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    box.innerHTML = `
+      <div class="rh-blob b1"></div><div class="rh-blob b2"></div>
+      <div class="rh-float" aria-hidden="true">${floats}</div>
+      <div class="rh-lcard">
+        <div class="rh-logo" aria-hidden="true">🏆</div>
+        <div class="rh-hello">${greet} 👋</div>
+        <h1>Nefla Recognition Intelligence Hub</h1>
+        <p>Celebrate wins, birthdays and milestones with your team.</p>
+        <div class="rh-feat"><span>🎂 Birthdays</span><span>💌 Kudos</span><span>🌟 RockStar</span><span>💬 Greetings</span></div>
+        <form id="rhLoginForm">
+          <label for="rhEmail">Dell email</label>
+          <div class="rh-field"><span aria-hidden="true">✉️</span>
+            <input id="rhEmail" type="email" placeholder="firstname.lastname@dell.com"
+                   autocomplete="email" autofocus required /></div>
+          <div class="rh-err" id="rhErr" role="alert"></div>
+          <button class="rh-go" type="submit">Let's celebrate <span>→</span></button>
+        </form>
+        <small class="rh-foot">Only team members on the hub list can sign in.</small>
+      </div>`;
+    document.body.appendChild(box);
+    const card = box.querySelector(".rh-lcard");
+    $("rhEmail").addEventListener("input", () => ($("rhErr").textContent = ""));
+    $("rhLoginForm").onsubmit = (e) => {
+      e.preventDefault();
+      const m = findMember($("rhEmail").value);
+      if (!m) {
+        $("rhErr").textContent = "😕 Email not recognised. Check it or contact the hub admin.";
+        card.classList.remove("rh-shake"); void card.offsetWidth; card.classList.add("rh-shake");
+        return;
+      }
+      sessionStorage.setItem(USER_KEY, JSON.stringify(m));
+      const btn = box.querySelector(".rh-go");
+      btn.disabled = true;
+      btn.textContent = `Welcome, ${m.name.split(" ")[0]}! 🎉`;
+      setTimeout(() => box.classList.add("rh-out"), 500);
+      setTimeout(() => {
+        box.remove();
+        document.documentElement.style.overflow = "";
+        mount(m);
+      }, 1100);
+    };
+  }
+
+  // ================= FIND & HIDE OLD SECTIONS (never Celebrations) =================
+  function findOldBlock(label) {
+    const norm = (e) => e.textContent.replace(/\s+/g, " ");
+    let h = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].find((e) => norm(e).includes(label));
+    if (!h) h = [...document.querySelectorAll("body *")].find((e) =>
+      !["SCRIPT", "STYLE"].includes(e.tagName) && !e.closest("#rhApp, #rhLogin") &&
+      e.children.length <= 2 && norm(e).includes(label));
+    if (!h) return null;
+    const isProtected = (el) => PROTECTED.some((p) => el.textContent.includes(p));
+    let box = h.closest("section, article, .card, .panel, .widget");
+    if (!box || isProtected(box)) box = h.parentElement;
+    if (!box || box === document.body || isProtected(box)) return null;
+    return box;
+  }
+
+  // ================= DASHBOARD =================
+  function mount(user) {
+    const others = () => TEAM.filter((m) => m.email !== user.email);
+
+    const oldBlocks = [...new Set(OLD_SECTIONS.map(findOldBlock).filter(Boolean))];
+    const app = document.createElement("div");
+    app.id = "rhApp";
+    if (oldBlocks[0]) oldBlocks[0].parentNode.insertBefore(app, oldBlocks[0]);
+    else (document.querySelector("main") || document.body).appendChild(app);
+    oldBlocks.forEach((b) => (b.style.display = "none"));
+
+    const opts = others().map((m) => `<option value="${esc(m.email)}">${esc(m.name)}</option>`).join("");
+   const kOpts = others().slice().sort((a, b) => a.name.localeCompare(b.name))
+  .map((m) => `<option value="${esc(m.email)}">${esc(m.name)}</option>`).join("");
+    app.innerHTML = `
+            <div class="rh-grid">
+        <section class="rh-card">
+          <h2>Top contributors 🔥</h2>
+          <p class="rh-muted">+25 points for each kudos received · +5 points for each kudos given</p>
+          <div id="rhBoard"></div>
+        </section>
+        <section class="rh-card rh-rockstar">
+                    <h2>🌟 RockStar of the Month</h2>
+          <div class="rh-muted">Team member with highest recognition points</div>
+          <div id="rhRock"></div>
+        </section>
+      </div>
+
+      <section class="rh-card">
+        <h2>Kudos wall 💌</h2>
+        <form id="rhKForm" class="rh-form">
+          <div class="rh-me rh-muted">From: ${avatar(user.name, user.email, 28)}<strong>${esc(user.name)}</strong></div>
+          <label class="rh-muted" for="rhKTo">Who deserves kudos?</label>
+<select id="rhKTo" required>
+  <option value="" disabled selected>Choose a teammate…</option>${kOpts}
+</select>
+          <select id="rhKBadge">${BADGES.map((b) => `<option>${b}</option>`).join("")}</select>
+          <textarea id="rhKMsg" maxlength="500" placeholder="Say thanks for something specific..." required></textarea>
+          <div class="rh-muted">📧 An email to them opens automatically when you send.</div>
+          <button type="submit" class="rh-btn">Send kudos</button>
+        </form>
+        <div id="rhKWall" class="rh-feed"></div>
+      </section>
+
+      <section class="rh-card">
+        <h2>Greet chat 💬</h2>
+        <p class="rh-muted">Real messages from your team. Choose who it's for, or send to Everyone.</p>
+        <form id="rhCForm" class="rh-form">
+          <div class="rh-me rh-muted">From: ${avatar(user.name, user.email, 28)}<strong>${esc(user.name)}</strong></div>
+          <select id="rhCTo"><option value="everyone">🌍 Everyone</option>${opts}</select>
+          <textarea id="rhCMsg" maxlength="500" placeholder="Write a message..." required></textarea>
+          <div class="rh-checks">
+            <label><input type="checkbox" id="rhCMail" /> 📧 Also email</label>
+            
+          </div>
+          <button type="submit" class="rh-btn">Send</button>
+        </form>
+        <div id="rhCFeed" class="rh-feed"></div>
+      </section>
+      <div id="rhToast" class="rh-toast"></div>`;
+
+    // Signed-in bar in the top header, next to Toggle theme
+    const top = document.querySelector(".top");
+    const themeBtn = document.getElementById("theme");
+    const bar = document.createElement("div");
+    bar.className = "rh-userbar rh-topbar";
+            bar.innerHTML = `
+      <span class="rh-me">${avatar(user.name, user.email, 34)}
+        <span>Signed in as <strong>${esc(user.name)}</strong></span></span>
+      <span class="rh-mypts" id="rhMyPts" title="">⭐ 0 pts</span>`;
+
+    if (themeBtn) bar.appendChild(themeBtn);     // moves Toggle theme into the bar (still works)
+    bar.insertAdjacentHTML("beforeend",
+      `<button class="rh-btn" id="rhSignOut" type="button">Sign out</button>`);
+    if (top) top.appendChild(bar); else app.prepend(bar);
+
+    // ---------- Points ----------
+    function scores(kudos) {
+      const s = {};
+      TEAM.forEach((m) => (s[m.email] = { received: 0, given: 0, points: 0 }));
+      kudos.forEach((k) => {
+        if (s[k.to])   { s[k.to].received++; s[k.to].points += POINTS.received; }
+        if (s[k.from]) { s[k.from].given++;  s[k.from].points += POINTS.given; }
+      });
+      return Object.entries(s).map(([email, v]) => ({ email, ...v }))
+        .sort((a, b) => b.points - a.points || b.received - a.received);
+    }
+    const thisMonth = (iso) => {
+      const d = new Date(iso), n = new Date();
+      return d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear();
+    };
+
+    // ---------- Render ----------
+    const actions = (kind, id) => `<div class="rh-actions">
+      <button class="rh-mini" data-act="mail" data-kind="${kind}" data-id="${id}" type="button">📧 Email</button>
+      <button class="rh-mini" data-act="teams" data-kind="${kind}" data-id="${id}" type="button">💬 Teams</button></div>`;
+    const medals = ["🥇", "🥈", "🥉"];
+
+    function renderAll() {
+      const d = load();
+
+      // Signed-in user's points in the top bar
+      const allScores = scores(d.kudos);
+      const myIdx = allScores.findIndex((s) => s.email === user.email);
+      const mine = allScores[myIdx] || { points: 0, received: 0, given: 0 };
+      const myPts = $("rhMyPts");
+      if (myPts) {
+        myPts.textContent = `⭐ ${mine.points} pts` + (mine.points > 0 ? ` · #${myIdx + 1}` : "");
+        myPts.title = `${mine.received} kudos received (+${mine.received * POINTS.received}) · ` +
+                      `${mine.given} given (+${mine.given * POINTS.given})`;
+      }
+
+      // Top 6 only: podium for 1st to 3rd, list for 4th to 6th
+const ranked = scores(d.kudos).filter((s) => s.points > 0).slice(0, 6);
+if (!ranked.length) {
+  $("rhBoard").innerHTML = `<p class="rh-muted">No points yet. Send kudos to get someone on the podium! 🎉</p>`;
+} else {
+  const podOrder = [ranked[1], ranked[0], ranked[2]];   // 2nd | 1st | 3rd
+  const podH = [110, 150, 85];
+  const podM = ["🥈", "🥇", "🥉"];
+  const podC = ["#C0C7D1", "#FFD23F", "#E0A06B"];
+  const podium = podOrder.map((s, i) => s ? `
+    <div class="rh-pod-col">
+      ${avOf(s.email, 52)}
+      <small class="rh-pod-name">${esc(nameOf(s.email).split(" ")[0])}</small>
+      <div class="rh-pod-bar" style="height:${podH[i]}px;background:${podC[i]}">
+        ${podM[i]}<br>${s.points}
+      </div>
+    </div>` : `<div class="rh-pod-col"></div>`).join("");
+  const rest = ranked.slice(3).map((s, i) => `
+    <div class="rh-row">
+      <span class="rh-rank">${i + 4}</span>
+      ${avOf(s.email, 38)}
+      <div style="flex:1"><strong>${esc(nameOf(s.email))}</strong><br>
+        <small class="rh-muted">${s.received} received · ${s.given} given</small></div>
+      <strong>${s.points} pts</strong>
+    </div>`).join("");
+  $("rhBoard").innerHTML = `<div class="rh-pod">${podium}</div>${rest}`;
+}
+
+      const top = scores(d.kudos.filter((k) => thisMonth(k.date)))[0];
+      const month = new Date().toLocaleString(undefined, { month: "long", year: "numeric" });
+      $("rhRock").innerHTML = top && top.points > 0
+        ? `<div class="rh-spot"><span class="rh-crown">👑</span>${avOf(top.email, 100)}</div>
+           <h3>${esc(nameOf(top.email))}</h3><div>${top.points} Points</div>
+           <small class="rh-muted">${esc(month)}</small>`
+        : `<div class="rh-big">🏆</div><h3>No Winner Yet</h3><div>0 Points</div>
+           <small class="rh-muted">${esc(month)}</small>`;
+
+      const kl = d.kudos.slice().reverse().slice(0, 50);
+      $("rhKWall").innerHTML = kl.length ? kl.map((k) => `
+        <div class="rh-item">
+          <div class="rh-ihead">${avOf(k.from, 32)}<strong>${esc(nameOf(k.from))}</strong><span>→</span>
+            ${avOf(k.to, 32)}<strong>${esc(nameOf(k.to))}</strong><span class="rh-badge">${esc(k.badge)}</span></div>
+          <p>${esc(k.message)}</p><small>${new Date(k.date).toLocaleString()}</small>
+          ${k.from === user.email ? actions("kudos", k.id) : ""}</div>`).join("")
+        : `<p class="rh-muted">No kudos yet. Be the first! 💌</p>`;
+
+      const cl = d.chat.filter((c) => c.to === "everyone" || c.to === user.email || c.from === user.email)
+        .slice().reverse().slice(0, 100);
+      $("rhCFeed").innerHTML = cl.length ? cl.map((c) => `
+        <div class="rh-item">
+          <div class="rh-ihead">${avOf(c.from, 32)}<strong>${esc(nameOf(c.from))}</strong><span>→</span>
+            ${avOf(c.to, 32)}<strong>${esc(nameOf(c.to))}</strong></div>
+          <p>${esc(c.message)}</p><small>${new Date(c.date).toLocaleString()}</small>
+          ${c.from === user.email ? actions("chat", c.id) : ""}</div>`).join("")
+        : `<p class="rh-muted">No messages yet. Say hi! 👋</p>`;
+    }
+
+    // ---------- Buttons ----------
+    $("rhSignOut").onclick = () => { sessionStorage.removeItem(USER_KEY); location.reload(); };
+    
+    app.addEventListener("click", (e) => {
+      // Photo picker
+      const p = e.target.closest(".rh-pick-btn");
+      if (p) {
+        app.querySelectorAll(".rh-pick-btn").forEach((b) => b.classList.toggle("sel", b === p));
+        $("rhKTo").value = p.dataset.email;
+        return;
+      }
+      // Email / Teams later, whenever you wish
+      const b = e.target.closest(".rh-mini"); if (!b) return;
+      const d = load();
+      const item = (b.dataset.kind === "kudos" ? d.kudos : d.chat).find((x) => x.id === b.dataset.id);
+      if (!item) return;
+            const isAll = item.to === "everyone";
+      const t = b.dataset.kind === "kudos" ? kudosText(item) : chatText(item);
+      if (b.dataset.act === "mail") sendEmail(isAll ? [TEAM_DL] : [item.to], t.subject, t.body);
+      else sendTeams(isAll ? others().map((m) => m.email) : [item.to], t.body);
+    });
+
+    // Send kudos
+   $("rhKForm").onsubmit = (e) => {
+  e.preventDefault();
+  const to = $("rhKTo").value, message = $("rhKMsg").value.trim(), badge = $("rhKBadge").value;
+  if (!to) return toast("Please choose a teammate");
+  if (!message) return toast("Please write a message");
+  const k = { id: uid(), from: user.email, to, badge, message, date: new Date().toISOString() };
+  const d = load(); d.kudos.push(k); save(d);
+  const t = kudosText(k);
+  sendEmail([to], t.subject, t.body);                                   // always email
+  if ($("rhKTeams") && $("rhKTeams").checked) sendTeams([to], t.body);  // optional
+  $("rhKMsg").value = ""; $("rhKTo").selectedIndex = 0;
+  renderAll();
+  toast(`Kudos saved for ${nameOf(to)}! Click Send in Outlook to deliver 📧`);
+};
+
+    // Send chat
+    $("rhCForm").onsubmit = (e) => {
+      e.preventDefault();
+      const to = $("rhCTo").value, message = $("rhCMsg").value.trim();
+      if (!message) return;
+      const c = { id: uid(), from: user.email, to, message, date: new Date().toISOString() };
+      const d = load(); d.chat.push(c); if (d.chat.length > 300) d.chat = d.chat.slice(-300); save(d);
+            const isAll = to === "everyone";
+      const mailTo = isAll ? [TEAM_DL] : [to];                        // Everyone → team mailbox
+      const teamsTo = isAll ? others().map((m) => m.email) : [to];    // Teams needs individual people
+      const t = chatText(c);
+      if (isAll || $("rhCMail").checked) sendEmail(mailTo, t.subject, t.body);  // Everyone always emails
+            if ($("rhCTeams")?.checked) sendTeams(teamsTo, t.body);
+      $("rhCMsg").value = ""; renderAll(); toast("Message sent 💬");
+    };
+
+       window.addEventListener("storage", (e) => {
+      if (e.key === DATA_KEY) renderAll();
+      if (e.key === USER_KEY) location.reload();
+    });
+
+    // Make Celebrations "Wish" buttons fill the NEW Greet chat
+    const cel = document.getElementById("cel");
+    if (cel) cel.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-g]"); if (!b) return;
+      const name = b.dataset.g;
+      const m = TEAM_BY_KEY[keyOf(name)];               // name → team member (email)
+      const first = displayName(name).split(" ")[0];
+      const isBday = document.querySelector("#tabs button.on")?.dataset.t !== "a";
+      $("rhCTo").value = (m && m.email !== user.email) ? m.email : "everyone";
+      $("rhCMsg").value = isBday
+        ? `Happy birthday ${first}! 🎂`
+        : `Congrats on your work anniversary, ${first}! 🎉`;
+      $("rhCMsg").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("rhCMsg").focus({ preventScroll: true });
+    });
+
+    renderAll();
+  }
+
+  // ================= NEFLA AI RESULTS: show photos =================
+  function photoSearchResults() {
+    document.querySelectorAll("#ans .mini").forEach((card) => {
+      const el = card.querySelector(".av");
+      const name = card.querySelector("b")?.textContent.trim();
+      if (el && name) swap(el, name);
+    });
+  }
+  const ansBox = document.getElementById("ans");
+  if (ansBox) new MutationObserver(photoSearchResults).observe(ansBox, { childList: true });
+
+  // ================= START =================
+      function start() {
+    if (typeof watchExisting === "function") watchExisting();
+    else if (typeof watchCelebrations === "function") watchCelebrations();
+    localStorage.removeItem(USER_KEY);   // always start signed out
+    showLogin();
+  }
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
+})();
+</script>
+<!-- ===================== RH DEMO ADD-ON END ===================== -->
+
+<!-- ===================== NEFLA AI UPGRADE START ===================== -->
+<style>
+.nx-brief{margin:-6px 0 22px;background:linear-gradient(135deg,#7C5CFF22,#5CC8FF22);border:2px solid var(--line);border-radius:24px;padding:18px 20px}
+.nx-brief h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.nx-brief h2 button{margin-left:auto;font-size:13px;padding:4px 12px}
+.nx-orb{display:inline-block;width:26px;height:26px;border-radius:50%;flex:none;background:conic-gradient(#7C5CFF,#FF6FB1,#5CC8FF,#2EE6A6,#7C5CFF);animation:nxSpin 4s linear infinite;box-shadow:0 0 14px #7C5CFF88}
+@keyframes nxSpin{to{transform:rotate(360deg)}}
+.nx-lines{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-weight:600}
+.nx-lines li{opacity:0;animation:nxIn .5s forwards}
+@keyframes nxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nx-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.nx-stat{background:var(--card);border-radius:16px;padding:8px 14px;min-width:120px}
+.nx-stat b{font:700 22px Fredoka,sans-serif;display:block}
+.nx-stat small{color:var(--mut);font-weight:700}
+.nx-think{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--mut)}
+.nx-dots span{display:inline-block;width:8px;height:8px;margin:0 2px;border-radius:50%;background:var(--pur);animation:nxDot 1s infinite}
+.nx-dots span:nth-child(2){animation-delay:.15s}.nx-dots span:nth-child(3){animation-delay:.3s}
+@keyframes nxDot{50%{transform:translateY(-6px);opacity:.4}}
+.nx-follow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.nx-follow .chip{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.nx-mic{border:0;background:transparent;font-size:20px;cursor:pointer;padding:0 6px}
+.nx-mic.on{animation:nxDot 1s infinite}
+.nx-write{justify-self:start;background:linear-gradient(90deg,#7C5CFF,#FF6FB1)!important}
+@media(prefers-reduced-motion:reduce){.nx-orb,.nx-dots span,.nx-mic.on,.nx-lines li{animation:none;opacity:1}}
+</style>
+<script>
+(function(){
+  const g = id => document.getElementById(id);
+  const DAY = 864e5;
+
+  // ---------- Shared helpers ----------
+  const kudosAll = () => { try { return (JSON.parse(localStorage.getItem('rh_demo_data_v1')) || {}).kudos || []; } catch(e){ return []; } };
+  const tk = s => String(s || '').toLowerCase().replace(/\d+/g, '').replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  function empOf(email){
+    email = String(email || '').toLowerCase();
+    const m = (window.rhTeam || []).find(t => t.email === email);
+    const names = [email.split('@')[0].replace(/[._]/g, ' '), ...(m ? [m.name, ...(m.aliases || [])] : [])];
+    for(const n of names){
+      const a = tk(n); if(!a.length) continue;
+      const hit = E.find(x => { const b = tk(x.n); return a.every(t => b.some(u => u === t || u.startsWith(t))); });
+      if(hit) return hit;
+    }
+    return null;
+  }
+  const firstName = n => { n = String(n || ''); if(n.includes(',')) n = n.split(',')[1]; return n.trim().split(/\s+/)[0]; };
+  const pickR = a => a[Math.floor(Math.random() * a.length)];
+
+  // ================= 1) AI DAILY BRIEFING =================
+  const box = document.createElement('section');
+  box.className = 'nx-brief';
+  box.setAttribute('aria-live', 'polite');
+  g('ans').insertAdjacentElement('afterend', box);
+
+  function briefing(){
+    const now = Date.now(), K2 = kudosAll();
+    const age = k => now - (Date.parse(k.date) || 0);
+    const week = K2.filter(k => age(k) <= 7 * DAY).length;
+    const recent = new Set(K2.filter(k => age(k) <= 30 * DAY).map(k => empOf(k.to)).filter(Boolean));
+    const quiet = E.filter(x => !recent.has(x));
+    const today = E.filter(x => dd(x) === 0);
+    const soon = E.filter(x => dd(x) > 0 && dd(x) <= 7).sort((a,b) => dd(a) - dd(b));
+    const miles = E.filter(x => yrs(x) > 0 && yrs(x) % 5 === 0);
+    const coverage = E.length ? Math.round(recent.size / E.length * 100) : 0;
+
+    const lines = [];
+    if(today.length) lines.push(`🎂 Today is ${today.map(x => firstName(x.n)).join(', ')}'s birthday. Send a wish!`);
+    if(soon.length)  lines.push(`📅 Coming up this week: ${soon.map(x => `${firstName(x.n)} (${when(dd(x)).toLowerCase()})`).join(', ')}.`);
+    if(miles.length) lines.push(`🎖️ ${miles.length} teammate(s) reach a 5-year milestone this year.`);
+    lines.push(week ? `💌 ${week} kudos sent in the last 7 days. Keep the momentum going!`
+                    : `💌 No kudos yet this week. Be the first to start the streak!`);
+    if(quiet.length){
+      const pick = quiet[new Date().getDate() % quiet.length];   // same suggestion all day
+      lines.push(`💡 ${quiet.length} people haven't been recognized in 30 days. How about thanking <b>${firstName(pick.n)}</b> today?`);
+    }
+
+    box.innerHTML = `
+      <h2><span class="nx-orb" aria-hidden="true"></span> Nefla AI Daily Briefing
+        <button class="btn ghost" type="button" id="nxRefresh">↻ Refresh</button></h2>
+      <ul class="nx-lines">${lines.map((l, i) => `<li style="animation-delay:${i * .25}s">${l}</li>`).join('')}</ul>
+      <div class="nx-stats">
+        <div class="nx-stat"><b>${E.length}</b><small>Team members</small></div>
+        <div class="nx-stat"><b>${week}</b><small>Kudos this week</small></div>
+        <div class="nx-stat"><b>${coverage}%</b><small>Recognized (30d)</small></div>
+        <div class="nx-stat"><b>${today.length + soon.length}</b><small>Birthdays (7d)</small></div>
+      </div>`;
+    g('nxRefresh').onclick = briefing;
+  }
+  briefing();
+  setInterval(briefing, 60000);
+  document.addEventListener('submit', e => { if(e.target.id === 'rhKForm') setTimeout(briefing, 400); }, true);
+
+  // ================= 2) THINKING ANIMATION + FOLLOW-UP QUESTIONS =================
+  const origAsk = window.ask;
+  const FOLLOW = {
+    recog:  ["Recognition trends?", "Suggest people to appreciate", "Who may be overlooked?", "Who hasn't received recognition recently?"],
+    bday:   ["Upcoming birthday", "Who has a birthday in December?", "Who joined this year?"],
+    tenure: ["Who has the most years here?", "Who joined this year?"],
+    def:    ["Suggest people to appreciate", "Who hasn't received recognition recently?", "Recognition trends?"]
+  };
+  let busy = false;
+  window.ask = function(){
+    const q = g('q').value.trim();
+    if(!q || busy) return;
+    busy = true;
+    const ans = g('ans');
+    ans.style.display = 'block';
+    ans.innerHTML = `<div class="nx-think"><span class="nx-orb"></span>Nefla AI is analysing team data
+      <span class="nx-dots"><span></span><span></span><span></span></span></div>`;
+    setTimeout(() => {
+      try { origAsk(); }
+      catch(e){ console.error(e); ans.innerHTML = '<div class="sum">🤖 Sorry, I couldn\'t answer that. Try rephrasing.</div>'; }
+      const l = q.toLowerCase();
+      const set = /recogni|kudos|appreciat|overlook|thank|trend/.test(l) ? FOLLOW.recog
+                : /birth|bday/.test(l) ? FOLLOW.bday
+                : /year|tenure|joined|milestone|anniv/.test(l) ? FOLLOW.tenure : FOLLOW.def;
+      const opts = set.filter(s => s.toLowerCase() !== l).slice(0, 3);
+      ans.insertAdjacentHTML('beforeend', `<div class="nx-follow"><small style="font-weight:800;color:var(--mut)">Ask next:</small>
+        ${opts.map(s => `<button type="button" class="chip" data-nxq="${s.replace(/"/g, '&quot;')}">${s}</button>`).join('')}</div>`);
+      busy = false;
+    }, 650);
+  };
+  g('ans').addEventListener('click', e => {
+    const b = e.target.closest('[data-nxq]'); if(!b) return;
+    g('q').value = b.dataset.nxq; window.ask();
+  });
+
+  
+  // ================= 3) DRAFT KUDOS WITH AI (v2: varied + context-aware) =================
+  const nxCss = document.createElement('style');
+  nxCss.textContent = `
+    .nx-draft{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .nx-tone{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 10px;font:700 12px Nunito,sans-serif;cursor:pointer}
+    .nx-tone.on{background:var(--pur);border-color:var(--pur);color:#fff}
+    .nx-hint{flex-basis:100%;font-size:12px;color:var(--mut);font-weight:600}`;
+  document.head.appendChild(nxCss);
+
+  // What the person did, per badge
+  const ACT = {
+    'Rocket Launcher': ['the way you drove things forward', 'how quickly you turned plans into results', 'the energy you put into getting things shipped', 'how you kept the momentum going when it mattered'],
+    'Team Glue':       ['how you keep everyone connected', 'the way you make sure nobody is left out', 'how you bring people together', 'the way you support every one of us'],
+    'Idea Machine':    ['the fresh ideas you bring', 'how you always find a smarter way to do things', 'your creative thinking', 'the way you challenge us to think differently'],
+    'Lifesaver':       ['how you jumped in exactly when we needed help', 'the way you saved the day', 'how you stepped up without being asked', 'being the person we can always count on'],
+    'Good Vibes':      ['the positive energy you bring every day', 'how you make the team brighter', 'the way you lift everyone\'s mood', 'your kindness and good humour']
+  };
+
+  // Phrase banks per tone
+  const TB = {
+    warm:  { greet: ['Hi {n}!', 'Hey {n} 💜', 'Dear {n},'],
+             core:  ['Thank you so much for {act}.', 'I really appreciate {act}.', 'I just wanted to say how grateful I am for {act}.'],
+             skill: ['Your {skill} really shows in everything you do.', 'Your {skill} makes such a difference to all of us.'],
+             close: ['Really appreciate you! 🙌', 'The team is lucky to have you. 💜', 'Thank you, truly.'] },
+    pro:   { greet: ['Hi {n},', 'Hello {n},'],
+             core:  ['Thank you for {act}.', 'I\'d like to recognise {act}.', 'Your contribution stands out, especially {act}.'],
+             skill: ['Your {skill} continues to add real value to the team.', 'Your {skill} is a genuine asset to the team.'],
+             close: ['Thank you for your continued contribution.', 'Much appreciated.', 'Well done, and thank you.'] },
+    fun:   { greet: ['Hey {n}! 🎉', '{n}!! 🙌', 'Yo {n}! 🚀'],
+             core:  ['Massive shoutout for {act}!', 'Can we talk about {act}? Legendary. 😎', 'Big high five for {act}! ✋'],
+             skill: ['Your {skill}? Next level. 🔥', 'That {skill} of yours is a superpower. ⚡'],
+             close: ['Keep being awesome! ✨', 'You rock! 🤘', 'Legend status confirmed. 🏆'] },
+    short: { greet: ['{n},', 'Hi {n}!'],
+             core:  ['Thanks for {act}!', 'Loved {act}.'],
+             skill: [],
+             close: ['🙌', 'Thank you!', '💜'] }
+  };
+  const TONES = [['warm', '💜 Warm'], ['pro', '💼 Professional'], ['fun', '🎉 Fun'], ['short', '⚡ Short']];
+  const PAST = new Set(['led','ran','took','made','built','won','gave','got','did','stepped','set','kept','brought','caught','found','taught','wrote','drove','sent','held','went']);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+  const meUser = () => { try { return JSON.parse(sessionStorage.getItem('rh_demo_user')) || {}; } catch(e){ return {}; } };
+
+  // Turn the user's own notes into a natural sentence
+  function noteLine(note, tone){
+    let n = note.replace(/[\s.!]+$/, '');
+    const w = (n.split(/\s+/)[0] || '').toLowerCase();
+    const ing = /ing$/.test(w), past = /ed$/.test(w) || PAST.has(w);
+    if((ing || past || w === 'for') && /^[A-Z][a-z]/.test(n)) n = n[0].toLowerCase() + n.slice(1);
+    if(w === 'for') return pickR([`Thank you ${n}.`, `Especially ${n}!`]);
+    if(ing)  return { warm:`Thank you for ${n}, it meant a lot.`, pro:`Thank you for ${n}.`, fun:`Especially ${n}. Total game changer! 🔥`, short:`Thanks for ${n}!` }[tone];
+    if(past) return { warm:`The way you ${n} meant so much to me.`, pro:`The way you ${n} made a real difference.`, fun:`You ${n} like an absolute pro! 💪`, short:`You ${n}. Huge!` }[tone];
+    return { warm:`I especially appreciated this: ${n}.`, pro:`In particular: ${n}.`, fun:`Special mention: ${n}! 🙌`, short:`Especially: ${n}.` }[tone];
+  }
+
+  // Context from team data + kudos history
+  function facts(emp, email, tone){
+    const K2 = kudosAll(), out = [];
+    const got  = K2.filter(k => k.to === email).length;
+    const mine = K2.filter(k => k.from === meUser().email && k.to === email).length;
+    if(!got) out.push(tone === 'fun' ? 'Your FIRST kudos on the hub. Historic moment! 🏆' : 'Fitting that this is your very first kudos on the hub. Well deserved!');
+    else if(got >= 3) out.push('No surprise the team keeps recognising you.');
+    if(mine) out.push(tone === 'fun' ? 'Not the first time you\'ve saved me, either! 😄' : 'Not the first time you\'ve made a difference for me, either.');
+    if(emp){
+      const y = yrs(emp);
+      if(y === 0) out.push('Amazing impact for someone who only joined this year!');
+      else if(y % 5 === 0) out.push(`What a way to mark ${y} years at Dell! 🎖️`);
+      else if(y >= 8) out.push(`${y} years in and you still raise the bar.`);
+      const b = dd(emp);
+      if(b === 0) out.push('And happy birthday today! 🎂');
+      else if(b <= 7) out.push('And an early happy birthday! 🎂');
+    }
+    if(new Date().getDay() === 5) out.push('Perfect way to wrap up the week!');
+    return out;
+  }
+
+  function compose(tone, note){
+    const sel = g('rhKTo'), email = sel.value;
+    const name = firstName(sel.options[sel.selectedIndex].text);
+    const emp = empOf(email);
+    const badge = (g('rhKBadge').value || '').replace(/^\S+\s/, '');
+    const B = TB[tone];
+    const parts = [fill(pickR(B.greet), { n: name })];
+    if(tone !== 'short' || !note) parts.push(fill(pickR(B.core), { act: pickR(ACT[badge] || ACT['Good Vibes']) }));
+    if(note) parts.push(noteLine(note, tone));
+    if(tone !== 'short'){
+      const f = facts(emp, email, tone);
+      const bday = f.find(x => x.includes('birthday'));
+      if(f.length) parts.push(bday || pickR(f));
+      let skill = emp && emp.s && emp.s.length ? pickR(emp.s) : '';
+      if(skill && skill !== skill.toUpperCase()) skill = skill[0].toLowerCase() + skill.slice(1);
+      if(skill && B.skill.length && Math.random() < .7) parts.push(fill(pickR(B.skill), { skill }));
+    }
+    parts.push(pickR(B.close));
+    return parts.join(' ').slice(0, 500);
+  }
+
+  // Avoid repeating recent drafts
+  const recentDrafts = [];
+  function freshDraft(tone, note){
+    let t = '';
+    for(let i = 0; i < 10; i++){ t = compose(tone, note); if(!recentDrafts.includes(t)) break; }
+    recentDrafts.push(t); if(recentDrafts.length > 6) recentDrafts.shift();
+    return t;
+  }
+
+  let typer = null;
+  function typeInto(el, text){
+    clearInterval(typer); el.value = ''; let i = 0;
+    typer = setInterval(() => { el.value = text.slice(0, ++i); if(i >= text.length) clearInterval(typer); }, 10);
+  }
+
+  let tone = 'warm', savedNote = '', lastDraft = '';
+  function addWriter(){
+    const msg = g('rhKMsg');
+    if(!msg || g('nxWrite')) return;
+    msg.placeholder = "Optional: jot what they did (e.g. 'fixed the dashboard bug'), then click ✨ Draft";
+    const box = document.createElement('div');
+    box.className = 'nx-draft';
+    box.innerHTML = `<button type="button" id="nxWrite" class="rh-btn nx-write">✨ Draft with Nefla AI</button>
+      ${TONES.map(([k, l]) => `<button type="button" class="nx-tone${k === tone ? ' on' : ''}" data-tone="${k}">${l}</button>`).join('')}
+      <span class="nx-hint">Tip: type a few words about what they did first, and the draft will include it.</span>`;
+    msg.after(box);
+    const btn = g('nxWrite');
+
+    const run = () => {
+      if(!g('rhKTo').value){ toast('Choose a teammate first 😊'); return; }
+      const cur = msg.value.trim();
+      const isDraft = lastDraft && lastDraft.startsWith(cur);
+      if(!cur) savedNote = '';
+      else if(!isDraft && cur.length <= 160) savedNote = cur;   // treat short text as your notes
+      lastDraft = freshDraft(tone, savedNote);
+      typeInto(msg, lastDraft);
+      btn.textContent = '↻ Try another version';
+    };
+    btn.onclick = run;
+
+    box.addEventListener('click', e => {
+      const t = e.target.closest('.nx-tone'); if(!t) return;
+      tone = t.dataset.tone;
+      box.querySelectorAll('.nx-tone').forEach(x => x.classList.toggle('on', x === t));
+      if(g('rhKTo').value) run();
+    });
+    g('rhKTo').addEventListener('change', () => {
+      btn.textContent = '✨ Draft with Nefla AI';
+      const cur = msg.value.trim();
+      if(cur && lastDraft.startsWith(cur)) run();   // re-draft for the new person
+    });
+    g('rhKForm').addEventListener('submit', () => {
+      savedNote = ''; lastDraft = ''; btn.textContent = '✨ Draft with Nefla AI';
+    });
+  }
+  new MutationObserver(addWriter).observe(document.body, { childList: true, subtree: true });
+
+
+
+
+  // ================= 4) VOICE SEARCH =================
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(SR){
+    const mic = document.createElement('button');
+    mic.type = 'button'; mic.className = 'nx-mic'; mic.title = 'Ask Nefla by voice'; mic.textContent = '🎤';
+    g('q').after(mic);
+    mic.onclick = () => {
+      const r = new SR(); r.lang = 'en-US'; r.interimResults = false;
+      mic.classList.add('on');
+      r.onresult = e => { g('q').value = e.results[0][0].transcript; window.ask(); };
+      r.onend = r.onerror = () => mic.classList.remove('on');
+      r.start();
+    };
+  }
+})();
+</script>
+<!-- ===================== NEFLA AI UPGRADE END ===================== -->
+<!-- ===================== RECOGNITION OPPORTUNITIES START ===================== -->
+<style>
+.nx-opp{margin:-10px 0 22px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 20px}
+.nx-opp h2{font-size:20px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.nx-opp>p{margin:0 0 12px;color:var(--mut);font-weight:600;font-size:14px}
+.nx-ol{display:grid;gap:10px}
+.nx-oi{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:18px;padding:12px 14px;border-left:6px solid var(--pur);animation:nxOppIn .45s both}
+.nx-oi.sup{border-color:var(--mint)}.nx-oi.mil{border-color:var(--sun)}.nx-oi.new{border-color:var(--sky)}
+.nx-oi.bday{border-color:var(--pink)}.nx-oi.long{border-color:#B9A6FF}
+.nx-oi.ach{border-color:#FFA94D}
+.nx-oi .grow{flex:1;min-width:0}
+.nx-oi .why{font-weight:600}
+.nx-oi small{color:var(--mut);font-weight:700}
+.nx-oi .btn{padding:6px 14px;font-size:13px;white-space:nowrap}
+.nx-err{color:#d33;font-weight:700}
+@keyframes nxOppIn{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:600px){.nx-oi{flex-wrap:wrap}.nx-oi .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.nx-oi{animation:none}}
+</style>
+<script>
+(function(){
+  const g = id => document.getElementById(id);
+  const DAY = 864e5;
+  const say = m => (typeof toast === 'function' ? toast(m) : alert(m));
+  const esc2 = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const data = () => {
+    try { const d = JSON.parse(localStorage.getItem('rh_demo_data_v1')) || {}; return { kudos: d.kudos || [], chat: d.chat || [] }; }
+    catch(e){ return { kudos: [], chat: [] }; }
+  };
+  const team = () => window.rhTeam || [];
+  const me = () => { try { return (JSON.parse(sessionStorage.getItem('rh_demo_user')) || {}).email || ''; } catch(e){ return ''; } };
+  const tk = s => String(s || '').toLowerCase().replace(/\d+/g, '').replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  const firstName = n => { n = String(n || ''); if(n.includes(',')) n = n.split(',')[1]; return n.trim().split(/\s+/)[0]; };
+
+  // Match a kudos email to an employee in E
+  const empCache = {};
+  function empOf(email){
+    email = String(email || '').toLowerCase();
+    if(email in empCache) return empCache[email];
+    const m = team().find(t => t.email === email);
+    const names = [email.split('@')[0].replace(/[._]/g, ' '), ...(m ? [m.name, ...(m.aliases || [])] : [])];
+    let hit = null;
+    for(const n of names){
+      const a = tk(n); if(!a.length) continue;
+      hit = E.find(x => { const b = tk(x.n); return a.every(t => b.some(u => u === t || u.startsWith(t))); }) || null;
+      if(hit) break;
+    }
+    return (empCache[email] = hit);
+  }
+  const nameOfEmail = email => {
+    const m = team().find(t => t.email === email);
+    return m ? m.name : String(email).split('@')[0].replace(/\d+/g, '').split(/[._]/).filter(Boolean)
+      .map(p => p[0].toUpperCase() + p.slice(1)).join(' ');
+  };
+
+  // Everyone from Celebrations (E) + login TEAM, merged
+  function people(){
+    const list = E.map(x => ({ e: x, n: x.n, email: '' }));
+    team().forEach(m => {
+      const x = empOf(m.email);
+      const p = x && list.find(q => q.e === x && !q.email);
+      if(p) p.email = m.email; else list.push({ e: null, n: m.name, email: m.email });
+    });
+    return list;
+  }
+  const soon = b => b === 0 ? 'today' : b === 1 ? 'tomorrow' : `in ${b} days`;
+
+  function compute(){
+    const { kudos, chat } = data(), now = Date.now(), d = new Date();
+    const mStart = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+    const ts = o => Date.parse(o.date) || 0;
+    const self = me(), ops = [];
+
+    for(const p of people()){
+      // Same person? (exact email OR same employee by name)
+      const isP = em => !!em && (em === p.email || (!!p.e && empOf(em) === p.e));
+      if(isP(self)) continue;                                // don't suggest yourself
+      const got = kudos.filter(k => isP(k.to));
+      if(got.some(k => now - ts(k) <= 30 * DAY)) continue;   // recognized recently: skip
+      const last = got.reduce((a, k) => Math.max(a, ts(k)), 0);
+
+      // "Supported" = distinct teammates they sent kudos or direct greetings to this month
+      const helped = new Set();
+      kudos.forEach(k => { if(isP(k.from) && ts(k) >= mStart && !isP(k.to)) helped.add(k.to); });
+      chat.forEach(c => { if(isP(c.from) && ts(c) >= mStart && c.to !== 'everyone' && !isP(c.to)) helped.add(c.to); });
+
+      const status = !got.length
+        ? (p.email ? 'has never been recognized on the hub' : "hasn't received recognition recently")
+        : `was last recognized ${Math.floor((now - last) / DAY)} days ago`;
+      const fn = firstName(p.n);
+      const y = p.e ? yrs(p.e) : null, b = p.e ? dd(p.e) : 99;
+      const isMile = y > 0 && y % 5 === 0;
+      let o = null;
+
+      if(helped.size >= 2){
+        const names = [...helped].map(e => firstName(nameOfEmail(e)));
+        const shown = names.slice(0, 2).join(', ') + (names.length > 2 ? ` +${names.length - 2} more` : '');
+        o = { type: 'sup', score: 3 + helped.size, badge: 'Team Glue',
+              text: `<b>${esc2(fn)}</b> has supported <b>${helped.size} teammates</b> this month but ${status}.`,
+              sub: [`Supported: ${esc2(shown)}`], note: `supported ${helped.size} teammates this month` };
+      } else if(isMile){
+        o = { type: 'mil', score: 2.5, badge: 'Rocket Launcher',
+              text: `<b>${esc2(fn)}</b> celebrates <b>${y} years at Dell</b> this year but ${status}.`,
+              sub: [], note: `reaching ${y} years at Dell` };
+      } else if(y === 0 && !got.length){
+        o = { type: 'new', score: 2.2, badge: 'Good Vibes',
+              text: `<b>${esc2(fn)}</b> joined this year and ${status}.`,
+              sub: [], note: 'settling into the team so quickly' };
+      } else if(b <= 7){
+        o = { type: 'bday', score: 1.8, badge: 'Good Vibes',
+              text: `<b>${esc2(fn)}</b>'s birthday is <b>${soon(b)}</b>, and ${esc2(fn)} ${status}.`,
+              sub: [], note: '' };
+      } else if(got.length && now - last > 60 * DAY){
+        o = { type: 'long', score: 1.5, badge: 'Good Vibes',
+              text: `<b>${esc2(fn)}</b> ${status}. A quick thank-you could go a long way.`,
+              sub: [], note: '' };
+      }
+      if(!o) continue;
+
+      if(isMile && o.type !== 'mil') o.sub.push(`🎖️ ${y} years at Dell this year`);
+      if(b <= 7 && o.type !== 'bday') o.sub.push(`🎂 Birthday ${soon(b)}`);
+      if(helped.size === 1) o.sub.push('🤝 Supported 1 teammate this month');
+      o.p = p; o.fn = fn;
+      ops.push(o);
+    }
+        // ---- Achievements logged by teammates (last 14 days) ----
+    const BADGE_FOR = c => /Project/.test(c) ? 'Rocket Launcher' : /Process|Learning/.test(c) ? 'Idea Machine'
+                         : /Helped/.test(c) ? 'Team Glue' : /Customer/.test(c) ? 'Lifesaver' : 'Good Vibes';
+    let ach = []; try { ach = JSON.parse(localStorage.getItem('rh_achievements_v1')) || []; } catch(e){}
+    const all = people(), achOps = [];
+     const AI = window.rhAchAnalyse ? window.rhAchAnalyse() : [];   // ← NEW: run the analysis once
+    ach.filter(a => a.email && a.email !== self && now - ts(a) <= 14 * DAY).forEach(a => {
+      // Already sent them kudos after they logged it? Then no need to nudge me.
+      if(kudos.some(k => k.from === self && k.to === a.email && ts(k) >= ts(a))) return;
+      const p = all.find(x => x.email === a.email) || { e: empOf(a.email), n: nameOfEmail(a.email), email: a.email };
+           const fn = firstName(nameOfEmail(a.email));   // use the login name, e.g. "Farhan"
+      const days = Math.floor((now - ts(a)) / DAY);
+      const thanked = new Set(kudos.filter(k => k.to === a.email && ts(k) >= ts(a)).map(k => k.from)).size;
+                  const ai = AI.find(r => r.email === a.email);   // ← CHANGED: reuse the result
+      achOps.push({
+               type: 'ach', score: 100 - days + (ai ? ai.pct / 10 : 0), badge: BADGE_FOR(a.cat || ''), p, fn,
+        text: a.share
+          ? `<b>${esc2(fn)}</b> logged an achievement: <b>“${esc2(a.title)}”</b>. Why not send kudos?`
+          : `<b>${esc2(fn)}</b> logged a new achievement. Why not send a quick thank-you?`,
+                sub: [days === 0 ? 'Logged today' : `Logged ${days} day${days > 1 ? 's' : ''} ago`,
+              thanked ? `👏 ${thanked} teammate${thanked > 1 ? 's' : ''} already thanked` : '✨ Be the first to thank',
+              ...(ai && ai.level !== 'ok' ? [`🤖 ${ai.label} · ${ai.pct}%`] : [])],
+        note: a.share ? a.title : ''
+      });
+    });
+    const shown = new Set();   // one card per person (newest achievement)
+    const achTop = achOps.sort((a, b) => b.score - a.score)
+      .filter(o => !shown.has(o.p.email) && shown.add(o.p.email)).slice(0, 3);
+    return [...achTop, ...ops.filter(o => !shown.has(o.p.email))
+      .sort((a, b) => b.score - a.score).slice(0, 4)];
+  }
+
+  // ---------- Render ----------
+  const ICON = { sup: '🤝', mil: '🎖️', new: '🌱', bday: '🎂', long: '⏳', ach: '🏅' };
+  let sec = null, OPS = [];
+
+  function place(){
+    if(sec && document.body.contains(sec)) return;
+    sec = document.createElement('section');
+    sec.className = 'nx-opp';
+    sec.id = 'nxOpp';
+    sec.setAttribute('aria-live', 'polite');
+    const anchor = document.querySelector('.nx-brief') || g('ans');
+    if(anchor) anchor.insertAdjacentElement('afterend', sec);
+    else document.querySelector('.wrap').prepend(sec);
+    sec.addEventListener('click', onClick);
+  }
+
+  function render(){
+    place();
+    try {
+      OPS = compute();
+      sec.innerHTML = `
+        <h2>💡 Recognition opportunities</h2>
+        <p>People whose effort may be going unnoticed. A quick kudos can make their week.</p>
+        <div class="nx-ol">${OPS.length ? OPS.map((o, i) => `
+          <div class="nx-oi ${o.type}" style="animation-delay:${i * .1}s">
+            ${o.p.e ? av(o.p.e) : av({ n: o.p.n, c: '#B9A6FF' })}
+            <div class="grow">
+              <div class="why">${ICON[o.type]} ${o.text}</div>
+              ${o.sub.length ? `<small>${o.sub.join(' · ')}</small>` : ''}
+            </div>
+            ${o.p.email ? `<button class="btn" type="button" data-op="${i}">💌 Send kudos</button>` : ''}
+          </div>`).join('')
+        : '<small>🎉 Everyone has been recognized recently. Great teamwork!</small>'}</div>`;
+    } catch(err){
+      console.error('Recognition opportunities error:', err);
+      sec.innerHTML = `<h2>💡 Recognition opportunities</h2>
+        <p class="nx-err">⚠️ Couldn't load: ${esc2(err.message)}</p>`;
+    }
+  }
+
+  // ---------- "Send kudos" button: pre-fill the Kudos wall ----------
+  function onClick(e){
+    const b = e.target.closest('[data-op]'); if(!b) return;
+    const o = OPS[+b.dataset.op], to = g('rhKTo');
+    if(!to){ say('Please sign in first 😊'); return; }
+    to.value = o.p.email;
+    if(to.value !== o.p.email){ say(`${o.fn} isn't in the kudos list yet`); return; }
+    const badge = g('rhKBadge');
+    const opt = [...badge.options].find(x => x.text.includes(o.badge));
+    if(opt) badge.value = opt.value;
+    to.dispatchEvent(new Event('change'));
+    const msg = g('rhKMsg');
+    msg.value = o.note || '';
+    msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    msg.focus({ preventScroll: true });
+    say(`Now click ✨ Draft with Nefla AI to write kudos for ${o.fn}`);
+  }
+
+  // ---------- Start + keep fresh ----------
+  const start = () => {
+    render();
+    setInterval(render, 60000);
+    document.addEventListener('submit', e => {
+      if(e.target.id === 'rhKForm' || e.target.id === 'rhCForm') setTimeout(render, 400);
+      if(e.target.id === 'rhLoginForm') setTimeout(render, 1300);
+    }, true);
+    document.addEventListener('click', e => { if(e.target.id === 'nxRefresh') setTimeout(render, 50); });
+        window.addEventListener('storage', e => { if(e.key === 'rh_demo_data_v1' || e.key === 'rh_achievements_v1') render(); });
+    window.addEventListener('rh-ach-change', render);
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+})();
+</script>
+<!-- ===================== RECOGNITION OPPORTUNITIES END ===================== -->
+
+<!-- ===================== ROCKSTAR WINNER SEARCH START ===================== -->
+<script>
+(function(){
+  const g = id => document.getElementById(id);
+  const PTS = { received: 25, given: 5 };   // same rules as Top contributors
+  const esc2 = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const kudosAll = () => { try { return (JSON.parse(localStorage.getItem('rh_demo_data_v1')) || {}).kudos || []; } catch(e){ return []; } };
+  const team = () => window.rhTeam || [];
+  const tk = s => String(s || '').toLowerCase().replace(/\d+/g, '').replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+
+  // Email → employee in E (for consistent avatar colours)
+  const empCache = {};
+  function empOf(email){
+    email = String(email || '').toLowerCase();
+    if(email in empCache) return empCache[email];
+    const m = team().find(t => t.email === email);
+    const names = [email.split('@')[0].replace(/[._]/g, ' '), ...(m ? [m.name, ...(m.aliases || [])] : [])];
+    let hit = null;
+    for(const n of names){
+      const a = tk(n); if(!a.length) continue;
+      hit = E.find(x => { const b = tk(x.n); return a.every(t => b.some(u => u === t || u.startsWith(t))); }) || null;
+      if(hit) break;
+    }
+    return (empCache[email] = hit);
+  }
+  const nameOf = email => {
+    const m = team().find(t => t.email === email);
+    return m ? m.name : String(email).split('@')[0].replace(/\d+/g, '').split(/[._]/).filter(Boolean).map(cap).join(' ');
+  };
+  const avFor = email => av(empOf(email) || { n: nameOf(email), c: '#B9A6FF' });
+  const monthKey = d => d.getFullYear() * 12 + d.getMonth();
+  const monthLabel = k => new Date(Math.floor(k / 12), k % 12, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+  // ---------- Winner per month ----------
+  function winners(){
+    const by = {};
+    kudosAll().forEach(k => {
+      const d = new Date(k.date); if(isNaN(d.getTime())) return;
+      const key = monthKey(d); (by[key] = by[key] || []).push(k);
+    });
+    const cur = monthKey(new Date());
+    const keys = new Set(Object.keys(by).map(Number)); keys.add(cur);
+    return [...keys].sort((a, b) => b - a).map(key => {
+      const list = by[key] || [], s = {};
+      team().forEach(m => s[m.email] = { email: m.email, points: 0, received: 0, given: 0, from: new Set(), badges: {} });
+      list.forEach(k => {
+        const r = s[k.to], f = s[k.from];
+        if(r){ r.points += PTS.received; r.received++; r.from.add(k.from); r.badges[k.badge] = (r.badges[k.badge] || 0) + 1; }
+        if(f){ f.points += PTS.given; f.given++; }
+      });
+      const ranked = Object.values(s).filter(x => x.points > 0)
+        .sort((a, b) => b.points - a.points || b.received - a.received);
+      const w = ranked[0] || null;
+      const ties = w ? ranked.filter(x => x !== w && x.points === w.points && x.received === w.received) : [];
+      return { key, label: monthLabel(key), current: key === cur, total: list.length, w, ties };
+    });
+  }
+
+  // "Why" explanation for a winner
+  function why(m){
+    const r = m.w, parts = [];
+    if(r.received){
+      parts.push(`${r.received} kudos from ${r.from.size} ${r.from.size === 1 ? 'person' : 'people'}`);
+      const top = Object.entries(r.badges).sort((a, b) => b[1] - a[1])[0];
+      if(top) parts.push(`mostly ${esc2(top[0])}`);
+    }
+    if(r.given) parts.push(`gave ${r.given}`);
+    if(m.ties.length) parts.push(`tied with ${m.ties.map(t => esc2(nameOf(t.email).split(' ')[0])).join(', ')}`);
+    return parts.join(' · ');
+  }
+
+  const winnerCard = m => `
+    <div class="mini">${avFor(m.w.email)}<div><b>${esc2(nameOf(m.w.email))}</b>
+      <small>🏆 ${m.label}${m.current ? ' (in progress)' : ''} · ${m.w.points} pts</small>
+      <small style="display:block">${why(m)}</small></div></div>`;
+
+  // ---------- Nefla AI answer ----------
+  function searchWinners(q){
+    const all = winners(), cur = monthKey(new Date());
+    let target = null;
+
+    if(/last month|previous month/.test(q)) target = cur - 1;
+    else if(/this month|current month|so far/.test(q)) target = cur;
+    else {
+      const mi = MN.findIndex(m => new RegExp('\\b' + m + '\\b').test(q));
+      if(mi > -1){
+        const yr = (q.match(/\b(20\d\d)\b/) || [])[1];
+        target = yr ? +yr * 12 + mi : new Date().getFullYear() * 12 + mi;
+        if(!yr && target > cur) target -= 12;     // "November" in March = last November
+      }
+    }
+
+    // One specific month
+    if(target !== null){
+      const m = all.find(x => x.key === target);
+      const label = monthLabel(target);
+      if(!m || !m.w)
+        return `<div class="sum">🤖 Nefla AI • No kudos were sent in ${label}, so there's no RockStar for that month.</div>`;
+      return `<div class="sum">🤖 Nefla AI • RockStar of ${label}${m.current ? ' (so far)' : ''}</div>
+        <div class="rg">${winnerCard(m)}</div>`;
+    }
+
+    // No month given: list recent winners
+    const list = all.filter(m => m.w).slice(0, 12);
+    if(!list.length) return `<div class="sum">🤖 Nefla AI • No RockStar winners yet. Send kudos to start the race! 💌</div>`;
+    return `<div class="sum">🤖 Nefla AI • Monthly RockStar winners</div>
+      <div class="rg">${list.map(winnerCard).join('')}</div>
+      <div class="sum" style="opacity:.75;font-size:.85em">Based on recognition points: +25 per kudos received, +5 per kudos given.</div>`;
+  }
+
+  // ---------- Hook into Ask Nefla AI ----------
+  if(typeof NeflaInsights === 'object' && NeflaInsights){
+    const oRoute = NeflaInsights.route, oRender = NeflaInsights.render;
+    let lastQ = '';
+    NeflaInsights.route = q => {
+      if(/winner|rock ?star|who won|champion|top (person|performer) (in|of|last|this)/.test(q)){ lastQ = q; return 'winners'; }
+      return oRoute(q);
+    };
+    NeflaInsights.render = t => t === 'winners' ? searchWinners(lastQ) : oRender(t);
+  }
+
+  // ---------- Search chips ----------
+  const chips = g('chips');
+  if(chips && ![...chips.children].some(c => /winner|who won/i.test(c.textContent)))
+    chips.insertAdjacentHTML('beforeend',
+      '<button class="chip">Who won last month?</button><button class="chip">Monthly RockStar winners</button>');
+})();
+</script>
+<!-- ===================== ROCKSTAR WINNER SEARCH END ===================== -->
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===================== ACHIEVEMENT LOG START ===================== -->
+<style>
+#achCard input[type=text]{padding:10px;border-radius:8px;border:1px solid #bbb;font:inherit}
+.ach-list{display:grid;gap:10px;max-height:360px;overflow:auto;margin-top:10px}
+.ach-item{background:rgba(127,127,127,.12);border-radius:12px;padding:10px 12px}
+.ach-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ach-cat{margin-left:auto;font-size:.8rem;padding:2px 8px;border-radius:999px;background:rgba(127,127,127,.2)}
+.ach-item p{margin:6px 0;white-space:pre-wrap}
+.ach-item small{opacity:.75}
+.ach-thx{display:inline-block;margin-top:4px;font-weight:700;font-size:.85rem;color:var(--pur)}
+</style>
+<script>
+(function(){
+  const KEY = 'rh_achievements_v1', USER_KEY = 'rh_demo_user', DATA_KEY = 'rh_demo_data_v1';
+  const DAY = 864e5;
+  const g = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const me = () => { try { return JSON.parse(sessionStorage.getItem(USER_KEY)) || null; } catch(e){ return null; } };
+  const loadA = () => { try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
+  const saveA = a => { localStorage.setItem(KEY, JSON.stringify(a)); window.dispatchEvent(new Event('rh-ach-change')); };
+  const kudos = () => { try { return (JSON.parse(localStorage.getItem(DATA_KEY)) || {}).kudos || []; } catch(e){ return []; } };
+  const nameOf = email => { const m = (window.rhTeam || []).find(t => t.email === email); return m ? m.name : String(email).split('@')[0]; };
+  const first = n => String(n).split(' ')[0];
+  const say = m => (typeof toast === 'function' ? toast(m) : alert(m));
+  const CATS = ['🚀 Project delivered', '💡 Process improvement', '🎓 Learning / certification',
+                '🤝 Helped a teammate', '🏅 Customer win', '✨ Other'];
+
+  // ---------- Card (inserted into the signed-in dashboard) ----------
+  function insert(){
+    const app = g('rhApp'), kForm = g('rhKForm');
+    if(!app || !kForm || g('achCard')) return;
+    const card = document.createElement('section');
+    card.className = 'rh-card'; card.id = 'achCard';
+    card.innerHTML = `
+      <h2>🏅 My achievement log</h2>
+      <p class="rh-muted">🔒 Only you can see your log. Nefla AI will let teammates know you achieved something so they can send kudos.</p>
+      <form id="achForm" class="rh-form">
+        <input type="text" id="achTitle" maxlength="120" required
+               placeholder="What did you achieve? e.g. Delivered the Q3 dashboard">
+        <select id="achCat">${CATS.map(c => `<option>${c}</option>`).join('')}</select>
+        <textarea id="achDetail" maxlength="500" placeholder="Optional details (private, only you see this)"></textarea>
+        <label class="rh-checks"><span><input type="checkbox" id="achShare" checked>
+          Show the title to teammates in Recognition opportunities</span></label>
+        <button type="submit" class="rh-btn">Log achievement</button>
+      </form>
+      <div id="achList" class="ach-list"></div>`;
+    kForm.closest('section').insertAdjacentElement('beforebegin', card);
+
+    g('achForm').onsubmit = e => {
+      e.preventDefault();
+      const u = me(); if(!u) return;
+      const title = g('achTitle').value.trim(); if(!title) return;
+      const a = loadA();
+      a.push({ id: uid(), email: u.email, title, cat: g('achCat').value,
+               detail: g('achDetail').value.trim(), share: g('achShare').checked,
+               date: new Date().toISOString() });
+      saveA(a);
+      g('achForm').reset(); g('achShare').checked = true;
+      renderList();
+      if(typeof confetti === 'function') confetti();
+      say('Achievement logged 🏅 Your teammates will be nudged to recognise you!');
+    };
+    card.addEventListener('click', e => {
+      const b = e.target.closest('[data-achdel]'); if(!b) return;
+      if(!confirm('Remove this achievement?')) return;
+      saveA(loadA().filter(a => a.id !== b.dataset.achdel));
+      renderList();
+    });
+    renderList();
+    notifyNew();
+  }
+
+  // ---------- My private list ----------
+  function renderList(){
+    const u = me(), box = g('achList'); if(!u || !box) return;
+    const K = kudos();
+    const mine = loadA().filter(a => a.email === u.email).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    box.innerHTML = mine.length ? mine.map(a => {
+      const t = Date.parse(a.date);
+      const thx = [...new Set(K.filter(k => k.to === u.email && Date.parse(k.date) >= t).map(k => k.from))];
+      return `<div class="ach-item">
+        <div class="ach-h"><strong>${esc(a.title)}</strong><span class="ach-cat">${esc(a.cat)}</span></div>
+        ${a.detail ? `<p>${esc(a.detail)}</p>` : ''}
+        <small>${new Date(a.date).toLocaleString()} · ${a.share ? '👀 Title shared with teammates' : '🔒 Title hidden (teammates see "new achievement")'}</small><br>
+        ${thx.length ? `<span class="ach-thx">👏 Kudos since: ${thx.map(e => esc(first(nameOf(e)))).join(', ')}</span>` : ''}
+        <div class="rh-actions"><button class="rh-mini" type="button" data-achdel="${a.id}">🗑 Remove</button></div>
+      </div>`;
+    }).join('') : '<p class="rh-muted">No achievements logged yet. Log your first win! 🏅</p>';
+  }
+
+  // ---------- One-time toast for teammates' new achievements ----------
+  function notifyNew(){
+    const u = me(); if(!u) return;
+    const seenKey = 'rh_ach_seen_' + u.email;
+    let seen = []; try { seen = JSON.parse(localStorage.getItem(seenKey)) || []; } catch(e){}
+    const fresh = loadA().filter(a => a.email !== u.email && !seen.includes(a.id)
+                                   && Date.now() - Date.parse(a.date) <= 14 * DAY);
+    if(!fresh.length) return;
+    const names = [...new Set(fresh.map(a => first(nameOf(a.email))))];
+    setTimeout(() => say(`🏅 ${names.slice(0, 2).join(' & ')}${names.length > 2 ? ` +${names.length - 2}` : ''} logged a new achievement. See Recognition opportunities 💌`), 1500);
+    localStorage.setItem(seenKey, JSON.stringify([...seen, ...fresh.map(a => a.id)].slice(-200)));
+  }
+
+  new MutationObserver(insert).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('storage', e => { if(e.key === KEY || e.key === DATA_KEY) renderList(); });
+  document.addEventListener('submit', e => { if(e.target.id === 'rhKForm') setTimeout(renderList, 300); }, true);
+})();
+</script>
+<!-- ===================== ACHIEVEMENT LOG END ===================== -->
+
+<!-- ===================== NEFLA AI ACHIEVEMENT ANALYSIS START ===================== -->
+<style>
+.nx-ai-card{align-items:flex-start}
+.nx-ai-card .grow{flex:1;min-width:0}
+.nx-ai-card small{display:block;line-height:1.35}
+.nx-ai-card .lv{font-weight:800;color:var(--ink)}
+.nx-meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0}
+.nx-meter span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2EE6A6,#FFD23F,#FF6FB1)}
+.nx-ai-card .btn{margin-top:8px;padding:5px 12px;font-size:13px}
+</style>
+<script>
+(function(){
+  const DAY = 864e5, WEEK = 7 * DAY;
+  const g = id => document.getElementById(id);
+  const esc3 = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const say = m => (typeof toast === 'function' ? toast(m) : alert(m));
+  const loadA = () => { try { const a = JSON.parse(localStorage.getItem('rh_achievements_v1')); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
+  const kudosAll = () => { try { return (JSON.parse(localStorage.getItem('rh_demo_data_v1')) || {}).kudos || []; } catch(e){ return []; } };
+  const team = () => window.rhTeam || [];
+  const me = () => { try { return (JSON.parse(sessionStorage.getItem('rh_demo_user')) || {}).email || ''; } catch(e){ return ''; } };
+  const ts = o => Date.parse(o.date) || 0;
+  const tk = s => String(s || '').toLowerCase().replace(/\d+/g, '').replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  const nameOf = email => {
+    const m = team().find(t => t.email === email);
+    return m ? m.name : String(email).split('@')[0].replace(/\d+/g, '').split(/[._]/).filter(Boolean)
+      .map(p => p[0].toUpperCase() + p.slice(1)).join(' ');
+  };
+  const firstName = n => String(n || '').trim().split(/\s+/)[0];
+  const empCache = {};
+  function empOf(email){
+    if(email in empCache) return empCache[email];
+    const m = team().find(t => t.email === email);
+    const names = [email.split('@')[0].replace(/[._]/g, ' '), ...(m ? [m.name, ...(m.aliases || [])] : [])];
+    let hit = null;
+    for(const n of names){
+      const a = tk(n); if(!a.length) continue;
+      hit = E.find(x => { const b = tk(x.n); return a.every(t => b.some(u => u === t || u.startsWith(t))); }) || null;
+      if(hit) break;
+    }
+    return (empCache[email] = hit);
+  }
+  const avFor = email => av(empOf(email) || { n: nameOf(email), c: '#B9A6FF' });
+  const BADGE_FOR = c => /Project/.test(c) ? 'Rocket Launcher' : /Process|Learning/.test(c) ? 'Idea Machine'
+                       : /Helped/.test(c) ? 'Team Glue' : /Customer/.test(c) ? 'Lifesaver' : 'Good Vibes';
+  const LABEL = { strong: '🔥 Strongly recommended for kudos', rec: '👍 Good time for kudos', ok: '✅ Recently recognised' };
+
+  // ================= THE ANALYSIS =================
+  function analyse(){
+    const now = Date.now(), self = me(), K = kudosAll(), by = {};
+    loadA().forEach(a => {
+      if(!a.email || a.email === self || now - ts(a) > 60 * DAY) return;   // last 60 days, never yourself
+      (by[a.email] = by[a.email] || []).push(a);
+    });
+    const out = [];
+    for(const [email, list] of Object.entries(by)){
+      list.sort((a, b) => ts(a) - ts(b));
+      const n30 = list.filter(a => now - ts(a) <= 30 * DAY).length;
+      const prev30 = list.length - n30;
+      const weeks = new Set(list.filter(a => now - ts(a) <= 8 * WEEK)
+                      .map(a => Math.floor((now - ts(a)) / WEEK))).size;        // active weeks out of 8
+      const shared = list.filter(a => a.share);
+      const cats = new Set(list.map(a => a.cat).filter(Boolean));
+      const toThem = K.filter(k => k.to === email);
+      const since = toThem.filter(k => ts(k) >= ts(list[0])).length;            // kudos since they started logging
+      const unthanked = list.filter(a => !toThem.some(k => ts(k) >= ts(a) && ts(k) - ts(a) <= 14 * DAY)).length;
+      const lastK = toThem.reduce((m, k) => Math.max(m, ts(k)), 0);
+      const daysNoKudos = lastK ? Math.floor((now - lastK) / DAY) : Infinity;
+      const momentum = n30 >= 2 && n30 > prev30;
+
+      // Weighted score: effort signals up, recent recognition down
+      let score = n30 * 2 + weeks * 1.5 + cats.size * 0.5 + unthanked * 2 - since * 1.5;
+      if(momentum) score += 1;
+      if(daysNoKudos > 30) score += 1.5;
+      const pct = Math.max(5, Math.min(100, Math.round(score / 14 * 100)));
+
+      const level = unthanked === 0 ? 'ok'
+                  : (list.length >= 3 && unthanked >= 2 && pct >= 55) ? 'strong'
+                  : (list.length >= 2 || pct >= 40) ? 'rec' : 'ok';
+
+      const why = [];
+      why.push(`📈 ${n30} achievement${n30 === 1 ? '' : 's'} in 30 days`);
+      if(weeks >= 2) why.push(`🗓️ Active ${weeks} of the last 8 weeks`);
+      if(momentum) why.push('🚀 Momentum up vs last month');
+      if(cats.size >= 2) why.push(`🎯 Wins across ${cats.size} areas`);
+      if(unthanked) why.push(`💌 ${unthanked} not yet thanked`);
+      why.push(since ? `👏 ${since} kudos since` : '🙈 No kudos since they started logging');
+
+      const headline = n30 >= 2 ? `has logged ${n30} achievements in the last 30 days`
+                     : weeks >= 2 ? `has been logging wins ${weeks} of the last 8 weeks`
+                     : 'logged a new achievement';
+      const latestShared = shared.length ? shared[shared.length - 1] : null;
+      const topCat = [...list].reverse().find(a => a.cat)?.cat || '';
+
+      out.push({ email, name: nameOf(email), score, pct, level, label: LABEL[level], why, headline,
+                 latest: latestShared ? latestShared.title : '', badge: BADGE_FOR(topCat) });
+    }
+    return out.sort((a, b) => b.score - a.score);
+  }
+  window.rhAchAnalyse = analyse;   // used by Recognition opportunities (optional Step 2)
+
+  // ================= ASK NEFLA AI =================
+  function renderAnalysis(){
+    const R = analyse();
+    if(!R.length) return `<div class="sum">🤖 Nefla AI • Achievement analysis</div>
+      <small>No teammates have logged achievements in the last 60 days yet. 🏅</small>`;
+    const ready = R.filter(r => r.level !== 'ok').length;
+    return `<div class="sum">🤖 Nefla AI • ${ready
+        ? `${ready} teammate${ready > 1 ? 's are' : ' is'} on a roll and ready for kudos`
+        : 'Everyone logging achievements has been recognised recently 🎉'}</div>
+      <div class="rg">${R.slice(0, 6).map(r => `
+        <div class="mini nx-ai-card">${avFor(r.email)}
+          <div class="grow"><b>${esc3(r.name)}</b>
+            <small class="lv">${r.label}</small>
+            <div class="nx-meter" title="Kudos readiness ${r.pct}%"><span style="width:${r.pct}%"></span></div>
+            <small>Kudos readiness: <b>${r.pct}%</b></small>
+            <small>${r.why.join(' · ')}</small>
+            ${r.latest ? `<small>Latest: “${esc3(r.latest)}”</small>` : ''}
+            ${r.level !== 'ok' ? `<button class="btn" type="button" data-achk="${esc3(r.email)}">💌 Send kudos</button>` : ''}
+          </div></div>`).join('')}</div>
+      <div class="sum" style="opacity:.75;font-size:.85em">Based on how often and how consistently people log achievements compared with the kudos they've received. Private details are never used. Add your own context before sending kudos.</div>`;
+  }
+  if(typeof NeflaInsights === 'object' && NeflaInsights){
+    const oRoute = NeflaInsights.route, oRender = NeflaInsights.render;
+    NeflaInsights.route = q =>
+      /achiev|keeps? (posting|logging|delivering)|consistent|on a roll|streak|hard ?work/.test(q) ? 'achievers' : oRoute(q);
+    NeflaInsights.render = t => t === 'achievers' ? renderAnalysis() : oRender(t);
+  }
+  const chips = g('chips');
+  if(chips && ![...chips.children].some(c => /achiev/i.test(c.textContent)))
+    chips.insertAdjacentHTML('beforeend', '<button class="chip">Who keeps logging achievements?</button>');
+
+  // ================= "Send kudos" from AI results / briefing =================
+  function prefill(email){
+    const r = analyse().find(x => x.email === email), to = g('rhKTo');
+    if(!r) return;
+    if(!to){ say('Please sign in first 😊'); return; }
+    to.value = email;
+    if(to.value !== email){ say(`${firstName(r.name)} isn't in the kudos list yet`); return; }
+    const badge = g('rhKBadge'), opt = [...badge.options].find(o => o.text.includes(r.badge));
+    if(opt) badge.value = opt.value;
+    to.dispatchEvent(new Event('change'));
+    const msg = g('rhKMsg');
+    msg.value = r.latest || 'delivering one win after another';
+    msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    msg.focus({ preventScroll: true });
+    say(`Now click ✨ Draft with Nefla AI to write kudos for ${firstName(r.name)}`);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-achk]'); if(b) prefill(b.dataset.achk);
+  });
+
+  // ================= DAILY BRIEFING LINE =================
+  function briefLine(force){
+    const ul = document.querySelector('.nx-brief .nx-lines'); if(!ul) return;
+    const old = ul.querySelector('.nx-ach-line');
+    if(old && !force) return;
+    if(old) old.remove();
+    const R = analyse();
+    const top = R.find(r => r.level === 'strong') || R.find(r => r.level === 'rec');
+    if(!top) return;
+    const li = document.createElement('li');
+    li.className = 'nx-ach-line';
+    li.style.animationDelay = '1s';
+    li.innerHTML = `🏅 Nefla AI noticed <b>${esc3(firstName(top.name))}</b> ${top.headline} (readiness ${top.pct}%). A kudos would be well deserved! ` +
+      `<button class="rp" type="button" data-achk="${esc3(top.email)}">Send kudos →</button>`;
+    ul.appendChild(li);
+  }
+  const brief = document.querySelector('.nx-brief');
+  if(brief) new MutationObserver(() => briefLine(false)).observe(brief, { childList: true });
+  briefLine(true);
+  window.addEventListener('rh-ach-change', () => briefLine(true));
+  document.addEventListener('submit', e => {
+    if(e.target.id === 'rhLoginForm') setTimeout(() => briefLine(true), 1300);
+    if(e.target.id === 'rhKForm') setTimeout(() => briefLine(true), 500);
+  }, true);
+})();
+</script>
+<!-- ===================== NEFLA AI ACHIEVEMENT ANALYSIS END ===================== -->
+
+<!-- ===================== ACHIEVEMENT SEARCH BY NAME START ===================== -->
+<style>
+.nx-ph{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.nx-ph .grow{flex:1;min-width:200px}
+.nx-ph small{display:block;color:var(--mut);font-weight:700}
+.nx-al{display:grid;gap:8px;margin-top:10px}
+.nx-ai{background:var(--bg);border-radius:14px;padding:10px 12px;border-left:5px solid #FFA94D}
+.nx-ai.priv{border-color:var(--line)}
+.nx-ai b{display:block}
+.nx-ai small{color:var(--mut);font-weight:700;display:block}
+</style>
+<script>
+(function(){
+  const DAY = 864e5;
+  const g = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const say = m => (typeof toast === 'function' ? toast(m) : alert(m));
+  const loadA = () => { try { const a = JSON.parse(localStorage.getItem('rh_achievements_v1')); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
+  const kudosAll = () => { try { return (JSON.parse(localStorage.getItem('rh_demo_data_v1')) || {}).kudos || []; } catch(e){ return []; } };
+  const team = () => window.rhTeam || [];
+  const me = () => { try { return (JSON.parse(sessionStorage.getItem('rh_demo_user')) || {}).email || ''; } catch(e){ return ''; } };
+  const ts = o => Date.parse(o.date) || 0;
+  const tk = s => String(s || '').toLowerCase().replace(/\d+/g, '').replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  const nameOf = email => {
+    const m = team().find(t => t.email === email);
+    return m ? m.name : String(email).split('@')[0].replace(/\d+/g, '').split(/[._]/).filter(Boolean)
+      .map(p => p[0].toUpperCase() + p.slice(1)).join(' ');
+  };
+  const firstName = n => String(n || '').trim().split(/\s+/)[0];
+  const empCache = {};
+  function empOf(email){
+    if(email in empCache) return empCache[email];
+    const m = team().find(t => t.email === email);
+    const names = [email.split('@')[0].replace(/[._]/g, ' '), ...(m ? [m.name, ...(m.aliases || [])] : [])];
+    let hit = null;
+    for(const n of names){
+      const a = tk(n); if(!a.length) continue;
+      hit = E.find(x => { const b = tk(x.n); return a.every(t => b.some(u => u === t || u.startsWith(t))); }) || null;
+      if(hit) break;
+    }
+    return (empCache[email] = hit);
+  }
+  const avFor = email => av(empOf(email) || { n: nameOf(email), c: '#B9A6FF' });
+  const BADGE_FOR = c => /Project/.test(c) ? 'Rocket Launcher' : /Process|Learning/.test(c) ? 'Idea Machine'
+                       : /Helped/.test(c) ? 'Team Glue' : /Customer/.test(c) ? 'Lifesaver' : 'Good Vibes';
+
+  // Same keywords as the achievement analysis
+  const ACH_RE = /achiev|accomplish|keeps? (posting|logging|delivering)|consisten|on a roll|streak|hard ?work|works? hard|productive|busy|logged|ready for kudos/;
+  const STOP = new Set(['achievement','achievements','achieve','achieved','achiever','accomplishment','accomplishments',
+    'how','what','who','which','show','list','tell','about','doing','did','does','has','have','had','been','the','for',
+    'and','any','all','his','her','their','logged','log','logging','posted','posting','keeps','keep','consistent',
+    'roll','streak','hard','work','works','working','productive','busy','ready','kudos','thank','thanks','should',
+    'lately','recent','recently','this','month','week','year','give','send','please','can','you','see','find','search']);
+
+  // ---------- Which person(s) does the question mention? ----------
+  function whoIn(q){
+    const words = q.replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(w => w.length >= 3 && !STOP.has(w));
+    if(!words.length) return [];
+    const emails = [...new Set([...team().map(m => m.email), ...loadA().map(a => a.email)].filter(Boolean))];
+    return emails.filter(email => {
+      const m = team().find(t => t.email === email);
+      const toks = tk([m ? m.name : '', ...(m && m.aliases || []), email.split('@')[0].replace(/[._]/g, ' ')].join(' '));
+      return words.some(w => toks.some(t => t === w || t.startsWith(w)));
+    });
+  }
+
+  // ---------- One person's achievement report ----------
+  function personCard(email){
+    const isMe = email === me(), now = Date.now();
+    const name = nameOf(email), fn = firstName(name);
+    const K = kudosAll().filter(k => k.to === email);
+    const list = loadA().filter(a => a.email === email).sort((a, b) => ts(b) - ts(a));
+    const head = `<div class="nx-ph">${avFor(email)}<div class="grow"><b>${esc(name)}${isMe ? ' (you)' : ''}</b>`;
+
+    if(!list.length) return `${head}<small>${isMe ? "You haven't" : esc(fn) + " hasn't"} logged any achievements yet. 🏅</small></div></div>`;
+
+    const thankedBy = a => [...new Set(K.filter(k => ts(k) >= ts(a) && ts(k) - ts(a) <= 14 * DAY).map(k => k.from))];
+    const n30 = list.filter(a => now - ts(a) <= 30 * DAY).length;
+    const unthanked = list.filter(a => !thankedBy(a).length).length;
+    const hidden = list.filter(a => !a.share).length;
+    const ai = !isMe && window.rhAchAnalyse ? window.rhAchAnalyse().find(r => r.email === email) : null;
+
+    const items = list.slice(0, 20).map(a => {
+      const show = isMe || a.share;
+      const thx = thankedBy(a);
+      return `<div class="nx-ai${show ? '' : ' priv'}">
+        <b>${show ? '🏅 ' + esc(a.title) : '🔒 Private achievement'}</b>
+        <small>${show && a.cat ? esc(a.cat) + ' · ' : ''}${new Date(a.date).toLocaleDateString()}</small>
+        ${isMe && a.detail ? `<small>📝 ${esc(a.detail)}</small>` : ''}
+        <small>${thx.length ? '👏 Thanked by ' + thx.map(e => esc(firstName(nameOf(e)))).join(', ') : '💌 Not thanked yet'}</small>
+      </div>`;
+    }).join('');
+
+    return `${head}
+        <small>${list.length} achievement${list.length > 1 ? 's' : ''} logged · ${n30} in the last 30 days · ${unthanked} not yet thanked</small>
+        ${ai ? `<small style="color:var(--ink)">${ai.label}</small>
+                <div class="nx-meter" title="Kudos readiness ${ai.pct}%"><span style="width:${ai.pct}%"></span></div>
+                <small>Kudos readiness: <b>${ai.pct}%</b> · ${ai.why.join(' · ')}</small>` : ''}
+        ${isMe ? '<small>🔒 Only you can see your details.</small>'
+               : hidden ? `<small>🔒 ${hidden} achievement${hidden > 1 ? 's are' : ' is'} private, so the title is hidden.</small>` : ''}
+      </div>
+      ${isMe ? '' : `<button class="btn" type="button" data-achp="${esc(email)}" style="padding:6px 14px;font-size:13px">💌 Send kudos</button>`}
+      </div>
+      <div class="nx-al">${items}</div>
+      ${list.length > 20 ? `<small style="color:var(--mut)">Showing the latest 20 of ${list.length}.</small>` : ''}`;
+  }
+
+  // ---------- Hook into Ask Nefla AI ----------
+  if(typeof NeflaInsights === 'object' && NeflaInsights){
+    const oRoute = NeflaInsights.route, oRender = NeflaInsights.render;
+    let hits = [];
+    NeflaInsights.route = q => {
+      if(ACH_RE.test(q)){
+        hits = whoIn(q);
+        if(!hits.length && /\b(my|mine)\b/.test(q) && me()) hits = [me()];
+        if(hits.length) return 'achPerson';
+      }
+      return oRoute(q);
+    };
+    NeflaInsights.render = t => t === 'achPerson'
+      ? `<div class="sum">🤖 Nefla AI • Achievements for ${hits.map(e => esc(firstName(nameOf(e)))).join(', ')}</div>` +
+        hits.map(personCard).join('<hr style="border:0;border-top:1px dashed var(--line);margin:14px 0">') +
+        `<div class="sum" style="opacity:.75;font-size:.85em;margin-top:10px">Private achievements are counted but never described. Use this as a prompt to say thanks, not as a performance rating.</div>`
+      : oRender(t);
+  }
+
+  // ---------- "Send kudos" button ----------
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-achp]'); if(!b) return;
+    const email = b.dataset.achp, to = g('rhKTo');
+    if(!to){ say('Please sign in first 😊'); return; }
+    to.value = email;
+    if(to.value !== email){ say(`${firstName(nameOf(email))} isn't in the kudos list yet`); return; }
+    const list = loadA().filter(a => a.email === email).sort((a, b) => ts(b) - ts(a));
+    const badge = g('rhKBadge'), want = BADGE_FOR((list[0] && list[0].cat) || '');
+    const opt = [...badge.options].find(o => o.text.includes(want));
+    if(opt) badge.value = opt.value;
+    to.dispatchEvent(new Event('change'));
+    const msg = g('rhKMsg'), shared = list.find(a => a.share);
+    msg.value = shared ? shared.title : '';
+    msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    msg.focus({ preventScroll: true });
+    say(`Now click ✨ Draft with Nefla AI to write kudos for ${firstName(nameOf(email))}`);
+  });
+})();
+</script>
+<!-- ===================== ACHIEVEMENT SEARCH BY NAME END ===================== -->
+<!-- ===================== HIDDEN HERO DETECTION START ===================== -->
+<style>
+.nx-hero{margin:-10px 0 22px;border-radius:24px;padding:18px 20px;background:linear-gradient(135deg,#FF6FB122,#FFD23F22);border:2px solid #FF6FB1}
+.nx-hero h2{font-size:20px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.nx-hero>p{margin:0 0 4px;color:var(--mut);font-weight:600;font-size:14px}
+.nx-hh{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;margin-top:10px;border-left:6px solid #FF6FB1;animation:nxHeroIn .45s both}
+.nx-hh .grow{flex:1;min-width:0}
+.nx-hh .msg{font-weight:600}
+.nx-hh .btn{padding:6px 14px;font-size:13px;white-space:nowrap}
+.nx-ratio{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.nx-ratio span{font:800 12px Nunito,sans-serif;padding:2px 10px;border-radius:99px;background:var(--bg);color:var(--ink)}
+@keyframes nxHeroIn{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:600px){.nx-hh{flex-wrap:wrap}.nx-hh .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.nx-hh{animation:none}}
+</style>
+<script>
+(function(){
+  // ===== Settings (easy to tune) =====
+  const MIN_ACH  = 5;   // at least this many achievements this month
+  const RATIO    = 5;   // flag if they get fewer than 1 kudos per RATIO achievements
+  const MAX_SHOW = 3;   // max alerts shown on the page
+
+  const g = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const loadA = () => { try { const a = JSON.parse(localStorage.getItem('rh_achievements_v1')); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
+  const kudosAll = () => { try { return (JSON.parse(localStorage.getItem('rh_demo_data_v1')) || {}).kudos || []; } catch(e){ return []; } };
+  const team = () => window.rhTeam || [];
+  const me = () => { try { return (JSON.parse(sessionStorage.getItem('rh_demo_user')) || {}).email || ''; } catch(e){ return ''; } };
+  const ts = o => Date.parse(o.date) || 0;
+  const tk = s => String(s || '').toLowerCase().replace(/\d+/g, '').replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  const nameOf = email => {
+    const m = team().find(t => t.email === email);
+    return m ? m.name : String(email).split('@')[0].replace(/\d+/g, '').split(/[._]/).filter(Boolean)
+      .map(p => p[0].toUpperCase() + p.slice(1)).join(' ');
+  };
+  const firstName = n => String(n || '').trim().split(/\s+/)[0];
+  const empCache = {};
+  function empOf(email){
+    if(email in empCache) return empCache[email];
+    const m = team().find(t => t.email === email);
+    const names = [email.split('@')[0].replace(/[._]/g, ' '), ...(m ? [m.name, ...(m.aliases || [])] : [])];
+    let hit = null;
+    for(const n of names){
+      const a = tk(n); if(!a.length) continue;
+      hit = E.find(x => { const b = tk(x.n); return a.every(t => b.some(u => u === t || u.startsWith(t))); }) || null;
+      if(hit) break;
+    }
+    return (empCache[email] = hit);
+  }
+  const avFor = email => av(empOf(email) || { n: nameOf(email), c: '#B9A6FF' });
+
+  // ================= DETECTION =================
+  function heroes(){
+    const now = new Date(), self = me();
+    const mStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+    const by = {};
+    loadA().forEach(a => {
+      if(a.email && a.email !== self && ts(a) >= mStart) (by[a.email] = by[a.email] || []).push(a);
+    });
+    const K = kudosAll();
+    return Object.entries(by).map(([email, list]) => {
+      const got = K.filter(k => k.to === email && ts(k) >= mStart).length;
+      const cats = new Set(list.map(a => a.cat).filter(Boolean)).size;
+      return { email, name: nameOf(email), ach: list.length, got, gap: list.length - got, cats };
+    })
+    .filter(h => h.ach >= MIN_ACH && h.got * RATIO < h.ach)
+    .sort((a, b) => b.gap - a.gap);
+  }
+  window.rhHeroes = heroes;
+
+  const message = h => {
+    const fn = esc(firstName(h.name));
+    const rec = h.got === 0 ? `hasn't received <b>any recognition</b> yet`
+                            : `received only <b>${h.got} recognition${h.got > 1 ? 's' : ''}</b>`;
+    return `<b>${fn}</b> logged <b>${h.ach} achievements</b> this month but ${rec}. Consider acknowledging ${fn}'s contributions.`;
+  };
+  const card = h => `
+    <div class="nx-hh">${avFor(h.email)}
+      <div class="grow">
+        <div class="msg">${message(h)}</div>
+        <div class="nx-ratio">
+          <span>🏅 ${h.ach} achievements</span>
+          <span>💌 ${h.got} kudos</span>
+          ${h.cats > 1 ? `<span>🎯 ${h.cats} areas</span>` : ''}
+          <span>⚖️ ${h.got ? `${Math.round(h.ach / h.got)} wins per kudos` : 'No kudos yet'}</span>
+        </div>
+      </div>
+      <button class="btn" type="button" data-achp="${esc(h.email)}">💌 Send kudos</button>
+    </div>`;
+
+  // ================= ALERT CARD ON THE PAGE =================
+  let sec = null;
+  function place(){
+    if(sec && document.body.contains(sec)) return;
+    sec = document.createElement('section');
+    sec.className = 'nx-hero'; sec.id = 'nxHero';
+    sec.setAttribute('aria-live', 'polite');
+    const opp = g('nxOpp'), brief = document.querySelector('.nx-brief');
+    if(opp) opp.insertAdjacentElement('beforebegin', sec);
+    else if(brief) brief.insertAdjacentElement('afterend', sec);
+    else document.querySelector('.wrap').prepend(sec);
+  }
+  function render(){
+    place();
+    try {
+      const H = heroes();
+      sec.style.display = H.length ? '' : 'none';
+      if(!H.length) return;
+      sec.innerHTML = `
+        <h2>🦸 Hidden Hero Alert</h2>
+        <p>Nefla AI spotted teammates delivering a lot this month with very little recognition.</p>
+        ${H.slice(0, MAX_SHOW).map(card).join('')}
+        ${H.length > MAX_SHOW ? `<p style="margin-top:8px">+${H.length - MAX_SHOW} more. Ask Nefla AI "Any hidden heroes?"</p>` : ''}`;
+    } catch(err){
+      console.error('Hidden Hero error:', err);
+      sec.style.display = 'none';
+    }
+  }
+
+  // ================= ASK NEFLA AI =================
+  if(typeof NeflaInsights === 'object' && NeflaInsights){
+    const oRoute = NeflaInsights.route, oRender = NeflaInsights.render;
+    NeflaInsights.route = q =>
+      /hidden hero|unsung|under ?-?recogni[sz]ed|under ?-?appreciated|unnoticed|going unnoticed/.test(q) ? 'heroes' : oRoute(q);
+    NeflaInsights.render = t => {
+      if(t !== 'heroes') return oRender(t);
+      const H = heroes();
+      return `<div class="sum">🤖 Nefla AI • ${H.length ? `${H.length} hidden hero${H.length > 1 ? 'es' : ''} this month` : 'No hidden heroes right now 🎉'}</div>
+        ${H.length ? H.map(card).join('') : `<small>Nobody has logged ${MIN_ACH}+ achievements this month with fewer than 1 kudos per ${RATIO}.</small>`}
+        <div class="sum" style="opacity:.75;font-size:.85em;margin-top:10px">Rule: ${MIN_ACH}+ achievements this month and fewer than 1 kudos per ${RATIO} achievements. Private achievements are counted but never described.</div>`;
+    };
+  }
+  const chips = g('chips');
+  if(chips && ![...chips.children].some(c => /hidden hero/i.test(c.textContent)))
+    chips.insertAdjacentHTML('beforeend', '<button class="chip">Any hidden heroes?</button>');
+
+  // ================= START + KEEP FRESH =================
+  const start = () => {
+    render();
+    setInterval(render, 60000);
+    window.addEventListener('rh-ach-change', render);
+    document.addEventListener('submit', e => {
+      if(e.target.id === 'rhKForm' || e.target.id === 'achForm') setTimeout(render, 400);
+      if(e.target.id === 'rhLoginForm') setTimeout(render, 1300);
+    }, true);
+    document.addEventListener('click', e => { if(e.target.id === 'nxRefresh') setTimeout(render, 50); });
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+})();
+</script>
+<!-- ===================== HIDDEN HERO DETECTION END ===================== -->
+</body>
+</html>
