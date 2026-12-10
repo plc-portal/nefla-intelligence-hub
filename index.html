@@ -1575,7 +1575,7 @@ if (!ranked.length) {
     const annSoon = E.filter(x => x.a && da(x) <= 30).sort((a,b) => da(a) - da(b));
     const lines = [];
     if(today.length) lines.push(`🎂 Today is ${today.map(x => firstName(x.n)).join(', ')}'s birthday. Send a wish!`);
-    if(soon.length)  lines.push(`📅 Coming up this week: ${soon.map(x => `${firstName(x.n)} (${when(dd(x)).toLowerCase()})`).join(', ')}.`);
+    if(soon.length)  lines.push(`📅 Coming up 🎂 this week: ${soon.map(x => `${firstName(x.n)} (${when(dd(x)).toLowerCase()})`).join(', ')}.`);
     if(annSoon.length) lines.push(`🎉 Work anniversaries in the next 30 days: ${annSoon.map(x => `${firstName(x.n)} (${ay(x)} yrs, ${when(da(x)).toLowerCase()})`).join(', ')}.`);
     if(miles.length) lines.push(`🎖️ ${miles.length} teammate(s) reach a 5-year milestone this year.`);
     lines.push(week ? `💌 ${week} kudos sent in the last 7 days. Keep the momentum going!`
