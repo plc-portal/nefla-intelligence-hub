@@ -192,27 +192,31 @@ background: linear-gradient(135deg, #FFD700, #FF6FB1);
 const T=new Date(),MN=['january','february','march','april','may','june','july','august','september','october','november','december'];
 const cols=['#FFD23F','#FF6FB1','#2EE6A6','#5CC8FF','#B9A6FF','#FFA94D'];
 const E=[
-{n:'Norsyahirah Abdul Kahar',r:'Senior Analyst',d:'Product Lifecycle',e:'🦊',b:[10,17],y:2016,p:0,s:['Figma','Empathy','Storytelling'],q:'Turns messy ideas into delightful screens.'},
-{n:'Nurain Farahien',r:'Senior Analyst',d:'Product Lifecycle',e:'🐼',b:[12,3],y:2016,p:0,s:['Go','Mentoring','Calm under fire'],q:'Fixed prod at 2am and still brought donuts.'},
-{n:'Norawatif Aizar Md',r:'Analyst',d:'Product Lifecycle',e:'🦄',b:[12,3],y:T.getFullYear()-3,p:0,s:['Listening','Events','Culture'],q:'Makes every new hire feel at home.'},
-{n:'Nicole Khoo',r:'Analyst',d:'Product Lifecycle',e:'🦁',b:[12,14],y:2018,p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
-{n:'J,Supriya',r:'Analyst',d:'Product Lifecycle',e:'🐔',b:[3,14],y:2018,p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
+{n:'Norsyahirah Abdul Kahar',r:'Senior Analyst',d:'Product Lifecycle',e:'🦊',b:[10,17],y:2016,a:[2016,6,13],p:0,s:['Figma','Empathy','Storytelling'],q:'Turns messy ideas into delightful screens.'},
+{n:'Niall Finn',r:'Consultant',d:'Product Lifecycle',e:'🦊',b:[1,6],y:2016,a:[2019,2,11],p:0,s:['Figma','Empathy','Storytelling'],q:'Turns messy ideas into delightful screens.'},
+{n:'Solanki Dey',r:'Advisor',d:'Product Lifecycle',e:'🦊',b:[5,9],y:2016,p:0,s:['Figma','Empathy','Storytelling'],q:'Turns messy ideas into delightful screens.'},
+{n:'Nicole Carvalho',r:'Consultant',d:'Product Lifecycle',e:'🦊',b:[12,25],y:2021,a:[2021,5,17],p:0,s:['Figma','Empathy','Storytelling'],q:'Turns messy ideas into delightful screens.'},
+{n:'Alka Kumari',r:'Senior Analyst',d:'Product Lifecycle',e:'🦊',b:[12,18],y:2016,p:0,s:['Figma','Empathy','Storytelling'],q:'Turns messy ideas into delightful screens.'},
+{n:'Rohith Tanugula',r:'Senior Analyst',d:'Product Lifecycle',e:'🦊',b:[6,30],y:2016,a:[2016,12,13],a:[2016,7,13],p:0,s:['Figma','Empathy','Storytelling'],q:'Turns messy ideas into delightful screens.'},
+{n:'Nurain Farahien Nura',r:'Senior Analyst',d:'Product Lifecycle',e:'🐼',b:[9,7],y:2016,a:[2016,6,13],p:0,s:['Go','Mentoring','Calm under fire'],q:'Fixed prod at 2am and still brought donuts.'},
+{n:'Norawatif Aizar Md',r:'Analyst',d:'Product Lifecycle',e:'🦄',b:[4,1],y:2017,a:[2017,9,8],p:0,s:['Listening','Events','Culture'],q:'Makes every new hire feel at home.'},
+{n:'Nicole Khoo',r:'Analyst',d:'Product Lifecycle',e:'🦁',b:[1,3],y:2017,a:[2017,9,8],p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
+{n:'J,Supriya',r:'Analyst',d:'Product Lifecycle',e:'🐔',b:[8,5],y:2018,p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
 {n:'Kolachana, Sireesha',r:'Advisor',d:'Product Lifecycle',e:'🦉',b:[8,8],y:2018,p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
-{n:'Ooi, Saykwan',r:'Advisor',d:'Product Lifecycle',e:'🐋',b:[3,14],y:2016,p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
-{n:'Fauzan Fadzil',r:'Senior Analyst',d:'Product Lifecycle',e:'🐙',b:[T.getMonth()+1,25],y:2017,p:0,s:['SQL','Dashboards','Curiosity'],q:'Finds the story hiding in the numbers.'},
-{n:'Zul Aiman Najib',r:'Senior Analyst',d:'Product Lifecycle',e:'🐶',b:[7,9],y:2017,p:0,s:['Patience','Empathy','Speed'],q:'Customers ask for him by name.'},
-{n:'Kumari, Alka',r:'Senior Analyst',d:'Product Lifecycle',e:'🦫',b:[12,18],y:2020,p:0,s:['Patience','Empathy','Speed'],q:'Customers ask for him by name.'},
+{n:'Ooi, Saykwan',r:'Advisor',d:'Product Lifecycle',e:'🐋',b:[12,15],y:2016,a:[2016,6,13],p:0,s:['Negotiation','Humor','Hustle'],q:'Closed our biggest deal and shared the credit.'},
+{n:'Fauzan Fadzil',r:'Senior Analyst',d:'Product Lifecycle',e:'🐙',b:[11,17],y:2017,a:[2017,12,4],p:0,s:['SQL','Dashboards','Curiosity'],q:'Finds the story hiding in the numbers.'},
+{n:'Zul Aiman Najib',r:'Senior Analyst',d:'Product Lifecycle',e:'🐶',b:[7,16],y:2017,a:[2017,12,4],p:0,s:['Patience','Empathy','Speed'],q:'Customers ask for him by name.'},
 {n:'Shenchetty, Esha',r:'Senior Analyst',d:'Product Lifecycle',e:'🐦‍🔥',b:[5,8],y:2000,p:0,s:['Patience','Empathy','Speed'],q:'Curious Mind, Creative Builder'},
-{n:'Khairi Nizar',r:'Analyst',d:'Product Lifecycle',e:'🦋',b:[12,20],y:2019,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
-{n:'Laura Manoreze',r:'Advisor',d:'Product Lifecycle',e:'🦋',b:[12,20],y:2019,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
-{n:'Da Silva, Roberta',r:'Senior Analyst',d:'Product Lifecycle',e:'🐦',b:[12,20],y:T.getFullYear()-5,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
+{n:'Khairi Nizar',r:'Analyst',d:'Product Lifecycle',e:'🦋',b:[4,29],y:2019,a:[2019,1,30],p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
+{n:'Laura Manoreze',r:'Advisor',d:'Product Lifecycle',e:'🦋',b:[8,15],y:2019,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
+{n:'Da Silva, Roberta',r:'Senior Analyst',d:'Product Lifecycle',e:'🐦',b:[10,1],y:T.getFullYear()-5,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
 {n:'Kotapati, Sunil',r:'Analyst',d:'Product Lifecycle',e:'🐸',b:[9,22],y:T.getFullYear()-5,p:0,s:['Campaigns','Writing','Vision'],q:'Launched a campaign that went viral.'},
 {n:'Raghu, Arun',r:'Senior Analyst',d:'Video',e:'🐻‍❄️',b:[12,20],y:2021,p:0,s:['Sport','Hiking','Vision'],q:'Launched a campaign that went viral.'},
 {n:'Sarapu, Venkatesh',r:'Senior Analyst',d:'Product Lifecycle',e:'🐧',b:[5,10],y:T.getFullYear()-5,p:0,s:['Sport','Hiking','Vision'],q:'Launched a campaign that went viral.'},
-{n:'Ahmed Farhan',r:'Analyst',d:'Product Lifecycle',e:'🐢',b:[9,30],y:2011,p:0,s:['Testing','Detail','Kindness'],q:'Squashes bugs before anyone sees them.'},
-{n:'Basavaraju, Pavani',r:'Senior Analyst',d:'Product Lifecycle',e:'🐑',b:[4,8],y:T.getFullYear()-1,p:0,s:['Testing','Detail','Kindness'],q:'Squashes bugs before anyone sees them.'},
+{n:'Ahmed Farhan',r:'Analyst',d:'Product Lifecycle',e:'🐢',b:[9,30],y:2011,y:2021,a:[2021,4,19],p:0,s:['Testing','Detail','Kindness'],q:'Squashes bugs before anyone sees them.'},
+{n:'Basavaraju, Pavani',r:'Senior Analyst',d:'Product Lifecycle',e:'🐑',b:[4,8],a:[2016,7,13],p:0,s:['Testing','Detail','Kindness'],q:'Squashes bugs before anyone sees them.'},
 {n:'Ajay Yennam',r:'Senior Analyst',d:'Product Lifecycle',e:'🐝',b:[8,22],y:2017,p:0,s:['Excel','Accuracy','Teaching'],q:'Makes budgets feel friendly.'},
-{n:'Allam, Sai Kumar',r:'Senior Analyst',d:'Product Lifecycle',e:'🐨',b:[5,5],y:T.getFullYear(),p:0,s:['Motion','Brand','Fresh eyes'],q:'Joined this year and already shipped three wins.'}];
+{n:'Allam, Sai Kumar',r:'Senior Analyst',d:'Product Lifecycle',e:'🐨',b:[9,21],y:T.getFullYear(),p:0,s:['Motion','Brand','Fresh eyes'],q:'Joined this year and already shipped three wins.'}];
 
 
 E.forEach((x,i)=>{x.c=cols[i%6];x.p0=x.p});
@@ -224,14 +228,25 @@ const $=s=>document.querySelector(s),av=x=>`<div class="av" style="background:${
 const bd=x=>`${MN[x.b[0]-1][0].toUpperCase()+MN[x.b[0]-1].slice(1,3)} ${x.b[1]}`;
 const dd=x=>{let d=new Date(T.getFullYear(),x.b[0]-1,x.b[1]);if(d<new Date(T.getFullYear(),T.getMonth(),T.getDate()))d.setFullYear(d.getFullYear()+1);return Math.round((d-new Date(T.getFullYear(),T.getMonth(),T.getDate()))/864e5)};
 const when=n=>n==0?'Today! 🎈':n==1?'Tomorrow':`In ${n} days`;
+const ANN_DAYS = 14; // show anniversaries within the next 14 days
+const da=x=>{if(!x.a)return 9999;const t0=new Date(T.getFullYear(),T.getMonth(),T.getDate());let d=new Date(T.getFullYear(),x.a[1]-1,x.a[2]);if(d<t0)d.setFullYear(d.getFullYear()+1);return Math.round((d-t0)/864e5)};
+const ad=x=>`${MN[x.a[1]-1][0].toUpperCase()+MN[x.a[1]-1].slice(1,3)} ${x.a[2]}`;
+const ay=x=>{const t0=new Date(T.getFullYear(),T.getMonth(),T.getDate());const d=new Date(T.getFullYear(),x.a[1]-1,x.a[2]);return(d<t0?T.getFullYear()+1:T.getFullYear())-x.a[0]};
 function toast(t){const o=$('#toast');o.textContent=t;o.classList.add('s');setTimeout(()=>o.classList.remove('s'),2200)}
 function confetti(){for(let i=0;i<40;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%6];c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2500)}}
 const h=T.getHours();$('#hi').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', team! Let’s celebrate 🎊';
 
 // celebrations
 let tab='b';
-function cel(){const L=tab=='b'?[...E].sort((a,b)=>dd(a)-dd(b)).slice(0,5):[...E].sort((a,b)=>yrs(b)-yrs(a)).slice(0,5);
-$('#cel').innerHTML=L.map(x=>`<div class="row">${av(x)}<div class="grow"><b>${x.n}</b><br><small>${x.r} · ${x.d}</small></div>${tab=='b'?`<span class="tag">${bd(x)} · ${when(dd(x))}</span>`:`<span class="tag">${yrs(x)||'<1'} yr${yrs(x)==1?'':'s'} 🎖️</span>`}<button class="btn ghost" style="padding:4px 12px" data-g="${x.n}">Wish</button></div>`).join('')}
+function cel(){
+  const L=tab=='b'
+    ?[...E].sort((a,b)=>dd(a)-dd(b)).slice(0,5)
+    :[...E].filter(x=>x.a && da(x)<=ANN_DAYS).sort((a,b)=>da(a)-da(b)).slice(0,5);
+  if(!L.length){$('#cel').innerHTML=`<p><small>${tab=='b'?'No birthdays found.':`No work anniversaries in the next ${ANN_DAYS} days.`}</small></p>`;return}
+  $('#cel').innerHTML=L.map(x=>`<div class="row">${av(x)}<div class="grow"><b>${x.n}</b><br><small>${x.r} · ${x.d}</small></div>${tab=='b'
+    ?`<span class="tag">${bd(x)} · ${when(dd(x))}</span>`
+    :`<span class="tag">${ad(x)} · ${when(da(x))} · ${ay(x)} yr${ay(x)==1?'':'s'} 🎖️</span>`}<button class="btn ghost" style="padding:4px 12px" data-g="${x.n}">Wish</button></div>`).join('');
+}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x==b));cel()};
 $('#cel').onclick=e=>{const g=e.target.dataset.g;if(g){$('#cto').value=g;$('#cm').value=tab=='b'?`Happy birthday ${first(g)}! 🎂`:`Congrats on your work anniversary, ${first(g)}! 🎉`;$('#cm').focus();$('#chat').scrollIntoView({behavior:'smooth',block:'center'})}};
 
@@ -883,11 +898,15 @@ $('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).
 </style>
 
 <script> 
-(function () {
+(function () {  
   // ================= TEAM LIST (login) =================
   // Keep emails in lowercase. "aliases" = other ways the name is written (e.g. in Celebrations).
   const TEAM = [
      { name: "Norsyahirah Abdul Ka",     email: "norsyahirah.abdul.ka@dell.com",     aliases: ["Abdul Ka,Norsyahirah"] },
+     { name: "Sunil Kotapati",     email: "sunil.kotapati@dell.com",     aliases: ["Kotapati, Sunil"] },
+     { name: "Niall Finn",     email: "niall.finn@dell.com",     aliases: ["Finn,Niall"] },
+     { name: "Alka Kumari",     email: "alka.k@dell.com",     aliases: ["Kumari, Alka"] },
+      { name: "Rohith Tanugula",     email: "rohith.tanugula@dell.com",     aliases: ["Tanugula, Rohith"] },
        { name: "Zul Aiman Najib",     email: "zul.aiman.najib@dell.com",     aliases: ["Najib, Zul Aiman"] },
      { name: "Nicole Khoo",     email: "nicole.khoo@dell.com",     aliases: ["Khoo, Nicole"] },
     { name: "Nicole Carvalho",     email: "nicole.carvalho@dell.com",     aliases: ["Carvalho, Nicole"] },
@@ -896,8 +915,12 @@ $('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).
     { name: "Esha Shenchetty", email: "esha.shenchetty@dell.com", aliases: ["Shenchetty, Esha"] },
      { name: "Ajay Yennam", email: "ajay.yennam@dell.com", aliases: ["Yennam, Ajay"] },
     { name: "Norawatif Md Aizar", email: "norawatif.mdaizar@dell.com", aliases: ["Md Aizar, Norawatif"] },
-
+    { name: "Solanki Dey", email: "solanki.dey@dell.com", aliases: ["Dey, Solanki"] },
+    { name: "Khairi Nizar", email: "khairi.nizar@dell.com", aliases: ["Nizar, Khairi"] },
+    { name: "Saykwan Ooi", email: "say.kwan.ooi@dell.com", aliases: ["Ooi, Saykwan"] },
+    { name: "Nurain Farahien Nura", email: "nurain.farahien.nura@dell.com", aliases: ["Nura, Nurain Farahien"] },
     { name: "Laura Maroneze",  email: "laura.maroneze1@dell.com", aliases: ["Maroneze, Laura"] },
+    
   ];
 
   // ================= PHOTOS =================
@@ -1549,10 +1572,11 @@ if (!ranked.length) {
     const soon = E.filter(x => dd(x) > 0 && dd(x) <= 7).sort((a,b) => dd(a) - dd(b));
     const miles = E.filter(x => yrs(x) > 0 && yrs(x) % 5 === 0);
     const coverage = E.length ? Math.round(recent.size / E.length * 100) : 0;
-
+    const annSoon = E.filter(x => x.a && da(x) <= 30).sort((a,b) => da(a) - da(b));
     const lines = [];
     if(today.length) lines.push(`🎂 Today is ${today.map(x => firstName(x.n)).join(', ')}'s birthday. Send a wish!`);
     if(soon.length)  lines.push(`📅 Coming up this week: ${soon.map(x => `${firstName(x.n)} (${when(dd(x)).toLowerCase()})`).join(', ')}.`);
+    if(annSoon.length) lines.push(`🎉 Work anniversaries in the next 30 days: ${annSoon.map(x => `${firstName(x.n)} (${ay(x)} yrs, ${when(da(x)).toLowerCase()})`).join(', ')}.`);
     if(miles.length) lines.push(`🎖️ ${miles.length} teammate(s) reach a 5-year milestone this year.`);
     lines.push(week ? `💌 ${week} kudos sent in the last 7 days. Keep the momentum going!`
                     : `💌 No kudos yet this week. Be the first to start the streak!`);
@@ -1877,6 +1901,12 @@ if (!ranked.length) {
         : `was last recognized ${Math.floor((now - last) / DAY)} days ago`;
       const fn = firstName(p.n);
       const y = p.e ? yrs(p.e) : null, b = p.e ? dd(p.e) : 99;
+              
+
+// NEW: days until work anniversary, and years they will reach
+const ann = p.e && p.e.a ? da(p.e) : 99;
+const annYrs = p.e && p.e.a ? ay(p.e) : null;
+const isMile = annYrs > 0 && annYrs % 5 === 0 && ann <= 30;
       const isMile = y > 0 && y % 5 === 0;
       let o = null;
 
@@ -2148,16 +2178,6 @@ if (!ranked.length) {
 })();
 </script>
 <!-- ===================== ROCKSTAR WINNER SEARCH END ===================== -->
-
-
-
-
-
-
-
-
-
-
 
 
 <!-- ===================== ACHIEVEMENT LOG START ===================== -->
